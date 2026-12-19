@@ -68,3 +68,9 @@ gh release create "${TAG}" \
   --notes-file "${NOTES_FILE}"
 
 echo "==> Done: https://github.com/neuriplo/neuriplo-infer/releases/tag/${TAG}"
+
+# Ask the platform control plane to regenerate its derived release matrix.
+if command -v gh >/dev/null 2>&1; then
+  gh workflow run release-intake.yml -R neuriplo/neuriplo-platform \
+    || echo "Warning: could not dispatch neuriplo-platform release intake" >&2
+fi
