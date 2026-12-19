@@ -59,7 +59,15 @@ def extract_type_strings(block: str) -> list[str]:
 
 
 def absolutize_links(block: str) -> str:
-    """Rewrite relative markdown links to absolute neuriplo-tasks URLs."""
+    """Rewrite relative and legacy-owner links to absolute neuriplo-tasks URLs."""
+    block = block.replace(
+        "https://github.com/olibartfast/neuriplo-tasks",
+        NEURIPLO_TASKS_URL,
+    )
+    block = block.replace(
+        "https://raw.githubusercontent.com/olibartfast/neuriplo-tasks",
+        NEURIPLO_TASKS_URL.replace("github.com", "raw.githubusercontent.com"),
+    )
     return re.sub(
         r"\]\((?!https?://|#|mailto:)\.?/?([^)\s]+)\)",
         rf"]({NEURIPLO_TASKS_BLOB_URL}/\1)",
