@@ -22,7 +22,7 @@ The implementation follows the same structure as Triton's client library: a
 wire protocol, never on neuriplo.
 
 The protocol client lives in the standalone sibling repo
-[`neuriplo-kserve-client`](https://github.com/olibartfast/neuriplo-kserve-client)
+[`neuriplo-kserve-client`](https://github.com/neuriplo/neuriplo-kserve-client)
 and is consumed via `FetchContent`, pinned by `NEURIPLO_KSERVE_CLIENT_VERSION`
 in `versions.env`. Paths prefixed `kserve-client:` below live in that repo.
 
@@ -121,9 +121,9 @@ A segmentation ensemble that preprocesses and postprocesses on the server:
 `encoded-image` needs a server-side ensemble whose `IMAGE` input is
 `UINT8 [1, -1]`: the byte length varies per request, so the server must treat
 the negative metadata dimension as a wildcard.
-[neuriplo-kserve-runtime](https://github.com/olibartfast/neuriplo-kserve-runtime)
+[neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime)
 does so from
-[v0.4.0](https://github.com/olibartfast/neuriplo-kserve-runtime/releases/tag/v0.4.0),
+[v0.4.0](https://github.com/neuriplo/neuriplo-kserve-runtime/releases/tag/v0.4.0),
 its first release with ensemble models; v0.3.2 and earlier cannot serve this
 mode. The two postprocess modes need different graphs:
 

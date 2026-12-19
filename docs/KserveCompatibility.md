@@ -6,7 +6,7 @@ records the combinations that are **actually exercised by CI** and how, so the
 matrix stays honest rather than aspirational.
 
 > The protocol client itself lives in the standalone
-> [`neuriplo-kserve-client`](https://github.com/olibartfast/neuriplo-kserve-client)
+> [`neuriplo-kserve-client`](https://github.com/neuriplo/neuriplo-kserve-client)
 > repo (fetched here via `FetchContent`); neuriplo-infer keeps the `KserveEngine`
 > adapter and this integration harness.
 

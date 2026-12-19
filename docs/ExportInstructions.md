@@ -1,22 +1,22 @@
 # Model Export
 
 Model export and tensor contracts are owned by `neuriplo-tasks`. Start with its
-[export index](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/README.md)
+[export index](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/README.md)
 and the [supported model inventory](generated/supported-model-types.md).
 
 Task-specific guides (use the export index for additional model-specific recipes):
 
-* [Object Detection](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/detection/ObjectDetection.md) 
-* [Classification](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/classification/Classification.md)
-* [Instance Segmentation](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/segmentation/InstanceSegmentation.md)
-* [Optical Flow](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/optical_flow/OpticalFlow.md)
-* [Keypoint Matching](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/keypoint_matching/README.md)
-* [Pose Estimation](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/pose_estimation/PoseEstimation.md)
-* [Depth Estimation](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/depth_estimation/DepthEstimation.md)
-* [Open-Vocabulary Detection](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/open_vocab_detection/OWLv2.md)
-* [Video Classification](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/video_classification/VideoClassification.md)
-* [Gaussian Splatting export tools](https://github.com/olibartfast/neuriplo-tasks/tree/master/export/gaussian_splatting)
-* [Image Understanding (VLM)](https://github.com/olibartfast/neuriplo-tasks/blob/master/export/image_understanding/ImageUnderstanding.md) — download the model and vision projector GGUF files for the llama.cpp backend; no ONNX export is needed.
+* [Object Detection](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/detection/ObjectDetection.md)
+* [Classification](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/classification/Classification.md)
+* [Instance Segmentation](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/segmentation/InstanceSegmentation.md)
+* [Optical Flow](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/optical_flow/OpticalFlow.md)
+* [Keypoint Matching](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/keypoint_matching/README.md)
+* [Pose Estimation](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/pose_estimation/PoseEstimation.md)
+* [Depth Estimation](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/depth_estimation/DepthEstimation.md)
+* [Open-Vocabulary Detection](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/open_vocab_detection/OWLv2.md)
+* [Video Classification](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/video_classification/VideoClassification.md)
+* [Gaussian Splatting export tools](https://github.com/neuriplo/neuriplo-tasks/tree/master/export/gaussian_splatting)
+* [Image Understanding (VLM)](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/image_understanding/ImageUnderstanding.md) — download the model and vision projector GGUF files for the llama.cpp backend; no ONNX export is needed.
 
 For local export-plus-inference examples, use
 [`docker_run_inference_e2e_example.sh`](../docker_run_inference_e2e_example.sh).

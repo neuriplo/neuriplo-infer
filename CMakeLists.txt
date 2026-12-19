@@ -105,7 +105,7 @@ if(NOT NEURIPLO_INFER_ENABLE_KSERVE AND NOT NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS
         "NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS must be ON.")
 endif()
 
-set(NEURIPLO_TASKS_GIT_REPOSITORY "https://github.com/olibartfast/neuriplo-tasks.git")
+set(NEURIPLO_TASKS_GIT_REPOSITORY "https://github.com/neuriplo/neuriplo-tasks.git")
 
 FetchContent_Declare(
     neuriplo-tasks
@@ -117,7 +117,7 @@ FetchContent_Declare(
 if(NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS)
     FetchContent_Declare(
         neuriplo
-        GIT_REPOSITORY https://github.com/olibartfast/neuriplo.git
+        GIT_REPOSITORY https://github.com/neuriplo/neuriplo.git
         GIT_TAG        ${NEURIPLO_VERSION}  # Use specific version instead of master
     )
 endif()
@@ -140,7 +140,7 @@ FetchContent_Declare(
 if(NEURIPLO_INFER_ENABLE_KSERVE)
     FetchContent_Declare(
         neuriplo-kserve-client
-        GIT_REPOSITORY https://github.com/olibartfast/neuriplo-kserve-client.git
+        GIT_REPOSITORY https://github.com/neuriplo/neuriplo-kserve-client.git
         GIT_TAG        ${NEURIPLO_KSERVE_CLIENT_VERSION}
     )
 endif()

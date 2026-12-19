@@ -128,7 +128,7 @@ not built in CI; gates are local and recorded in the GGML packet.
 
 - **TorchScript:** neuriplo 0.11.3 and later require input datatype metadata.
   Re-export older files with the
-  [metadata helper](https://github.com/olibartfast/neuriplo/blob/master/scripts/lib/torchscript_metadata.py).
+  [metadata helper](https://github.com/neuriplo/neuriplo/blob/master/scripts/lib/torchscript_metadata.py).
   RF-DETR's TorchScript tracing remains broken; use its tested AOTInductor export.
 - **Older exports:** replace old EdgeCrafter and generic `onnx2tf` RF-DETR
   TFLite files, which produced incorrect results. EdgeCrafter passes locally

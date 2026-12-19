@@ -10,8 +10,8 @@ an image or video, and get annotated results — on the backend of your choice.
 
 ## Key Features
 
-- **Multiple Computer Vision Tasks**: Supported via the [neuriplo-tasks library](https://github.com/olibartfast/neuriplo-tasks/) (Object Detection, Open-Vocabulary Detection, Classification, Instance Segmentation, Video Classification, Optical Flow, Pose Estimation, Depth Estimation, Gaze Estimation, Monocular 3D Detection, Gaussian Splatting, Image Understanding / VLM, Keypoint Matching)
-- **Switchable Inference Backends**: NERT (default), OpenCV DNN, ONNX Runtime, TensorRT, LibTorch, OpenVINO, TensorFlow, LiteRT, ExecuTorch, llama.cpp (via [neuriplo library](https://github.com/olibartfast/neuriplo/))
+- **Multiple Computer Vision Tasks**: Supported via the [neuriplo-tasks library](https://github.com/neuriplo/neuriplo-tasks/) (Object Detection, Open-Vocabulary Detection, Classification, Instance Segmentation, Video Classification, Optical Flow, Pose Estimation, Depth Estimation, Gaze Estimation, Monocular 3D Detection, Gaussian Splatting, Image Understanding / VLM, Keypoint Matching)
+- **Switchable Inference Backends**: NERT (default), OpenCV DNN, ONNX Runtime, TensorRT, LibTorch, OpenVINO, TensorFlow, LiteRT, ExecuTorch, llama.cpp (via [neuriplo library](https://github.com/neuriplo/neuriplo/))
 - **Images, Video Files, and Streams**: via the [VideoCapture library](https://github.com/olibartfast/videocapture/) (FFmpeg, GStreamer, OpenCV), with `--output_video` writing a fully annotated video
 - **Readable Overlays**: every task renders labelled results in a built-in bitmap font, with text scaled to the frame size
 - **A Docker Image for Most Backends**: no local SDK installs needed (NERT and OpenCV DNN are built from source)
@@ -23,7 +23,7 @@ Needs Linux, Docker, and Python 3 with `venv` (`sudo apt install python3-venv` o
 Ubuntu). Runs on CPU; no GPU required.
 
 ```bash
-git clone https://github.com/olibartfast/neuriplo-infer.git
+git clone https://github.com/neuriplo/neuriplo-infer.git
 cd neuriplo-infer
 
 # 1. Get a model: export YOLO11n to ONNX
@@ -91,7 +91,7 @@ Pass the model family with `--type` — for example `yolo`, `rtdetr`, `yoloseg`,
 with aliases and input contracts, is in
 [docs/generated/supported-model-types.md](docs/generated/supported-model-types.md).
 To produce model files, see [docs/ExportInstructions.md](docs/ExportInstructions.md)
-and the [neuriplo-tasks export tools](https://github.com/olibartfast/neuriplo-tasks/tree/master/export).
+and the [neuriplo-tasks export tools](https://github.com/neuriplo/neuriplo-tasks/tree/master/export).
 
 ## Documentation
 
@@ -136,5 +136,5 @@ the specifications used to change the project.
 
 ## Support
 
-- Open an [issue](https://github.com/olibartfast/neuriplo-infer/issues) for bug reports or feature requests: contributions, corrections, and suggestions are welcome.
+- Open an [issue](https://github.com/neuriplo/neuriplo-infer/issues) for bug reports or feature requests: contributions, corrections, and suggestions are welcome.
 - Check existing issues for solutions to common problems.

@@ -47,7 +47,7 @@ if ! gh api user -q .login >/dev/null 2>&1; then
 fi
 
 if gh release view "${TAG}" >/dev/null 2>&1; then
-  echo "GitHub Release ${TAG} already exists: https://github.com/olibartfast/neuriplo-infer/releases/tag/${TAG}"
+  echo "GitHub Release ${TAG} already exists: https://github.com/neuriplo/neuriplo-infer/releases/tag/${TAG}"
   exit 0
 fi
 
@@ -63,8 +63,14 @@ fi
 
 echo "==> Creating GitHub Release ${TAG} from CHANGELOG..."
 gh release create "${TAG}" \
-  --repo olibartfast/neuriplo-infer \
+  --repo neuriplo/neuriplo-infer \
   --title "${TAG}" \
   --notes-file "${NOTES_FILE}"
 
-echo "==> Done: https://github.com/olibartfast/neuriplo-infer/releases/tag/${TAG}"
+echo "==> Done: https://github.com/neuriplo/neuriplo-infer/releases/tag/${TAG}"
+
+# Ask the platform control plane to regenerate its derived release matrix.
+if command -v gh >/dev/null 2>&1; then
+  gh workflow run release-intake.yml -R neuriplo/neuriplo-platform \
+    || echo "Warning: could not dispatch neuriplo-platform release intake" >&2
+fi

@@ -55,7 +55,7 @@ show_usage() {
 update_neuriplo_versions() {
     local local_versions_file="versions.neuriplo.env"
     local inference_versions_file="build/_deps/neuriplo-src/versions.env"
-    local github_url="https://raw.githubusercontent.com/olibartfast/neuriplo/master/versions.env"
+    local github_url="https://raw.githubusercontent.com/neuriplo/neuriplo/master/versions.env"
     
     print_status "Updating neuriplo versions..."
     
