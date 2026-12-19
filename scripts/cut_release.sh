@@ -47,10 +47,18 @@ if [ ! -f versions.env ] || [ ! -f VERSION ]; then
   exit 1
 fi
 
+# Resolve the GitHub owner for a sibling repository.
+repo_owner() {
+  case "$1" in
+    videocapture) echo olibartfast ;;
+    *) echo neuriplo ;;
+  esac
+}
+
 # Print the latest vX.Y.Z release tag a sibling repo has on its remote.
 latest_remote_tag() {
   local repo="$1"
-  git ls-remote --tags --refs "https://github.com/olibartfast/${repo}.git" 2>/dev/null \
+  git ls-remote --tags --refs "https://github.com/$(repo_owner "${repo}")/${repo}.git" 2>/dev/null \
     | sed 's#.*refs/tags/##' \
     | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
     | sort -V \

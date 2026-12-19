@@ -84,7 +84,7 @@ CMake entrypoints and neuriplo's MIGraphX dependency instructions here.
 ## Prepare and validate MIGraphX
 
 Use [Dependency management](DependencyManagement.md) and the upstream
-[MIGraphX setup documentation](https://github.com/olibartfast/neuriplo/blob/develop/docs/DEPENDENCY_MANAGEMENT.md#migraphx)
+[MIGraphX setup documentation](https://github.com/neuriplo/neuriplo/blob/develop/docs/DEPENDENCY_MANAGEMENT.md#migraphx)
 for SDK requirements. The independent backend consumes ONNX models; ONNX
 Runtime's MIGraphX execution provider is a separate configuration.
 

@@ -34,7 +34,7 @@ runs:
 
         echo "Using neuriplo ref: ${neuriplo_ref}"
         mkdir -p build/_deps/neuriplo-src
-        curl -fsSL "https://raw.githubusercontent.com/olibartfast/neuriplo/${neuriplo_ref}/versions.env" \
+        curl -fsSL "https://raw.githubusercontent.com/neuriplo/neuriplo/${neuriplo_ref}/versions.env" \
           -o build/_deps/neuriplo-src/versions.env
 
     - name: Resolve pinned CI SDK versions

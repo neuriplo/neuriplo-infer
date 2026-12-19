@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-19
+
+### Fixed
+- Hardened the stdio MCP adapter with a symlink-resolving path jail (`/proc`, `/sys`, `/dev`, `/run` rejected), optional run-directory retention (`NEURIPLO_MCP_MAX_RUN_DIRS`), an append-only invocation log (`NEURIPLO_MCP_LOG_FILE`), contained-deployment guidance, and expanded tests.
+
+### Changed
+- Build, CI, Docker, release, and documentation URLs now use the `neuriplo` GitHub organization.
+- Publishing a GitHub Release now dispatches the `neuriplo-platform` release-intake workflow.
+
 ## [0.13.0] - 2026-11-28
 
 ### Added
@@ -278,7 +287,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 > - The run report has no separate figure for time spent waiting on the video
 >   writer. Backpressure is accumulated into the render stage, so a run slowed by
 >   the encoder is indistinguishable there from a run slowed by drawing
->   ([#49](https://github.com/olibartfast/neuriplo-infer/issues/49)).
+>   ([#49](https://github.com/neuriplo/neuriplo-infer/issues/49)).
 > - A frame that fails to encode is reported by the first `--output_video` write
 >   after the failure, not by the write that submitted it, so the frame index in
 >   the error message is where the run noticed rather than the frame that failed.
@@ -310,7 +319,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 > - The run report has no separate figure for time spent waiting on the video
 >   writer. Backpressure is accumulated into the render stage, so a run slowed by
 >   the encoder is indistinguishable there from a run slowed by drawing
->   ([#49](https://github.com/olibartfast/neuriplo-infer/issues/49)).
+>   ([#49](https://github.com/neuriplo/neuriplo-infer/issues/49)).
 > - A frame that fails to encode is reported by the first `--output_video` write
 >   after the failure, not by the write that submitted it, so the frame index in
 >   the error message is where the run noticed rather than the frame that failed.
@@ -326,7 +335,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   on the writer's own thread behind a bounded queue instead of on the frame
   loop, which resolves the `[0.10.0]` known limitation that every annotated
   frame cost about 11 / 23 / 39 ms of loop time at 720p / 1080p / 1440p `.mp4`
-  ([#49](https://github.com/olibartfast/neuriplo-infer/issues/49)). Frames keep
+  ([#49](https://github.com/neuriplo/neuriplo-infer/issues/49)). Frames keep
   submission order and are never dropped: when the encoder falls behind, the
   loop waits for it, and that wait is attributed to the render stage as the
   encode was. What the loop still pays per frame is the `cv::Mat → Frame` copy
@@ -1013,35 +1022,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dockerfiles source backend versions from neuriplo `versions.env`
 - Migrated from per-backend detector classes to unified `TaskInterface`/`TaskFactory` (via neuriplo-tasks)
 
-[Unreleased]: https://github.com/olibartfast/neuriplo-infer/compare/v0.12.0...HEAD
-[0.12.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.7...v0.12.0
-[0.11.7]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.6...v0.11.7
-[0.11.6]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.5...v0.11.6
-[0.11.5]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.4...v0.11.5
-[0.11.4]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.3...v0.11.4
-[0.11.3]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.2...v0.11.3
-[0.11.2]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.1...v0.11.2
-[0.11.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.11.0...v0.11.1
-[0.11.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.10.3...v0.11.0
-[0.10.3]: https://github.com/olibartfast/neuriplo-infer/compare/v0.10.2...v0.10.3
-[0.10.2]: https://github.com/olibartfast/neuriplo-infer/compare/v0.10.1...v0.10.2
-[0.10.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.10.0...v0.10.1
-[0.10.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.9.1...v0.10.0
-[0.9.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.9.0...v0.9.1
-[0.9.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.6.2...v0.7.0
-[0.6.2]: https://github.com/olibartfast/neuriplo-infer/compare/v0.6.1...v0.6.2
-[0.6.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.4.1...v0.5.0
-[0.4.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.4.0...v0.4.1
-[0.4.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.3.2...v0.4.0
-[0.3.2]: https://github.com/olibartfast/neuriplo-infer/compare/v0.3.1...v0.3.2
-[0.3.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.2.3...v0.3.0
-[0.2.3]: https://github.com/olibartfast/neuriplo-infer/compare/v0.2.2...v0.2.3
-[0.2.2]: https://github.com/olibartfast/neuriplo-infer/compare/v0.2.1...v0.2.2
-[0.2.1]: https://github.com/olibartfast/neuriplo-infer/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/olibartfast/neuriplo-infer/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/olibartfast/neuriplo-infer/releases/tag/v0.1.0
+[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.1...HEAD
+[0.13.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.0...v0.13.1
+[0.12.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.7...v0.12.0
+[0.11.7]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.6...v0.11.7
+[0.11.6]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.5...v0.11.6
+[0.11.5]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.4...v0.11.5
+[0.11.4]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.3...v0.11.4
+[0.11.3]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.2...v0.11.3
+[0.11.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.1...v0.11.2
+[0.11.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.0...v0.11.1
+[0.11.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.10.3...v0.11.0
+[0.10.3]: https://github.com/neuriplo/neuriplo-infer/compare/v0.10.2...v0.10.3
+[0.10.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.10.1...v0.10.2
+[0.10.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.10.0...v0.10.1
+[0.10.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.9.1...v0.10.0
+[0.9.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.6.2...v0.7.0
+[0.6.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.6.1...v0.6.2
+[0.6.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.4.1...v0.5.0
+[0.4.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.4.0...v0.4.1
+[0.4.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.3.2...v0.4.0
+[0.3.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.2.3...v0.3.0
+[0.2.3]: https://github.com/neuriplo/neuriplo-infer/compare/v0.2.2...v0.2.3
+[0.2.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.2.1...v0.2.2
+[0.2.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/neuriplo/neuriplo-infer/releases/tag/v0.1.0
