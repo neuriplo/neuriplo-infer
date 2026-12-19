@@ -47,7 +47,7 @@ if ! gh api user -q .login >/dev/null 2>&1; then
 fi
 
 if gh release view "${TAG}" >/dev/null 2>&1; then
-  echo "GitHub Release ${TAG} already exists: https://github.com/olibartfast/neuriplo-infer/releases/tag/${TAG}"
+  echo "GitHub Release ${TAG} already exists: https://github.com/neuriplo/neuriplo-infer/releases/tag/${TAG}"
   exit 0
 fi
 
@@ -63,8 +63,8 @@ fi
 
 echo "==> Creating GitHub Release ${TAG} from CHANGELOG..."
 gh release create "${TAG}" \
-  --repo olibartfast/neuriplo-infer \
+  --repo neuriplo/neuriplo-infer \
   --title "${TAG}" \
   --notes-file "${NOTES_FILE}"
 
-echo "==> Done: https://github.com/olibartfast/neuriplo-infer/releases/tag/${TAG}"
+echo "==> Done: https://github.com/neuriplo/neuriplo-infer/releases/tag/${TAG}"

@@ -40,7 +40,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, OpenCV ≥ 4.6, and glog.
   See [TensorFlow GPU and remote TPU](#tensorflow-gpu-and-remote-tpu-not-yet-validated).
 
 Backend package versions are owned by `neuriplo`; see its
-[`versions.env`](https://github.com/olibartfast/neuriplo/blob/master/versions.env).
+[`versions.env`](https://github.com/neuriplo/neuriplo/blob/master/versions.env).
 
 ### Windows
 
@@ -73,14 +73,14 @@ complete static input shape including the batch dimension, and package metadata
 for input datatypes, shapes, and device.
 
 TorchScript models must include the input-datatype metadata written by
-[torchscript_metadata.py](https://github.com/olibartfast/neuriplo/blob/master/scripts/lib/torchscript_metadata.py).
+[torchscript_metadata.py](https://github.com/neuriplo/neuriplo/blob/master/scripts/lib/torchscript_metadata.py).
 Files exported without it are rejected at load with `TorchScript input ... has
 no datatype metadata` and need to be re-exported.
 
 One binary carries one local backend; build again with another
 `DEFAULT_BACKEND` to switch. Guides for producing model files:
 [ExportInstructions.md](ExportInstructions.md) and the
-[neuriplo-tasks export tools](https://github.com/olibartfast/neuriplo-tasks/tree/master/export).
+[neuriplo-tasks export tools](https://github.com/neuriplo/neuriplo-tasks/tree/master/export).
 
 NERT is the default local inference backend; neuriplo fetches and builds its
 pinned engine, with CPU execution by default. No separate NERT SDK setup is
@@ -202,7 +202,7 @@ Presets that need the checkout take `--neuriplo-tasks-dir <path>` or the
 `NEURIPLO_TASKS_DIR` environment variable:
 
 ```bash
-git clone https://github.com/olibartfast/neuriplo-tasks.git ../neuriplo-tasks
+git clone https://github.com/neuriplo/neuriplo-tasks.git ../neuriplo-tasks
 bash docker_run_inference_e2e_example.sh --preset owlv2 --neuriplo-tasks-dir ../neuriplo-tasks
 ```
 

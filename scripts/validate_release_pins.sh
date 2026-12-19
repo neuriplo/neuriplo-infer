@@ -42,6 +42,14 @@ extract_pin() {
 
 semver_tag_regex='^v[0-9]+\.[0-9]+\.[0-9]+$'
 
+# Resolve the GitHub owner for a sibling repository.
+repo_owner() {
+  case "$1" in
+    videocapture) echo olibartfast ;;
+    *) echo neuriplo ;;
+  esac
+}
+
 fail=0
 echo "==> Validating sibling pins in versions.env for ${TAG}..."
 # Each entry maps a versions.env key to the sibling repository it pins.
@@ -63,7 +71,7 @@ for entry in "NEURIPLO_VERSION=neuriplo" \
     fail=1
     continue
   fi
-  if git ls-remote --tags "https://github.com/olibartfast/${repo}.git" "refs/tags/${val}" 2>/dev/null \
+  if git ls-remote --tags "https://github.com/$(repo_owner "${repo}")/${repo}.git" "refs/tags/${val}" 2>/dev/null \
        | grep -q "refs/tags/${val}$"; then
     echo "  ok ${key}=${val} (${repo} tag exists)"
   else

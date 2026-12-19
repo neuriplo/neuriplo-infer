@@ -1,7 +1,7 @@
 # MCP Adapter
 
 Stdio Model Context Protocol adapter that exposes
-[neuriplo-infer](https://github.com/olibartfast/neuriplo-infer) to MCP hosts
+[neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) to MCP hosts
 such as Hermes Agent and OpenCode. Implemented in
 `scripts/mcp_neuriplo_adapter.py` (Python 3.12 standard library only, no new
 dependency). Tests: `scripts/test_mcp_neuriplo_adapter.py`.
@@ -20,8 +20,8 @@ rejection names the flag and launches no process). Structured detection JSON
 is not returned: the serialized result shape in the platform result contract
 is still Draft with no producer, so the run report and the rendered image are
 the machine-readable outputs.
-See the [result contract](https://github.com/olibartfast/neuriplo-platform/blob/main/contracts/result-contract.md)
-in [neuriplo-platform](https://github.com/olibartfast/neuriplo-platform) for the gap.
+See the [result contract](https://github.com/neuriplo/neuriplo-platform/blob/main/contracts/result-contract.md)
+in [neuriplo-platform](https://github.com/neuriplo/neuriplo-platform) for the gap.
 
 Freshness and isolation: each run executes in a unique run directory created
 per call with `tempfile.mkdtemp` (under the system temp area, or under the
@@ -152,7 +152,7 @@ In this environment a project-local `opencode.json` was honored while the
 
 To supply the agent's own LLM, point the agent at an external OpenAI-compatible server (vLLM or
 `llama-server`), per the platform decision in
-[ADR 0006](https://github.com/olibartfast/neuriplo-platform/blob/main/docs/adr/0006-generative-serving-over-openai-protocol.md).
+[ADR 0006](https://github.com/neuriplo/neuriplo-platform/blob/main/docs/adr/0006-generative-serving-over-openai-protocol.md).
 That is a deployment choice, not an adapter feature.
 
 ## Tested versus proposed

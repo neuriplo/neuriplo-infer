@@ -128,7 +128,7 @@ jobs:
         # gate must compare against what versions.env actually requests.
         pin="$(sed -n 's/^NEURIPLO_TASKS_VERSION=//p' versions.env)"
         git clone --quiet --depth 1 --branch "${pin}" \
-          https://github.com/olibartfast/neuriplo-tasks.git /tmp/neuriplo-tasks-pin
+          https://github.com/neuriplo/neuriplo-tasks.git /tmp/neuriplo-tasks-pin
         python3 scripts/sync_supported_model_types.py \
           --neuriplo-tasks-readme /tmp/neuriplo-tasks-pin/README.md \
           --check

@@ -22,7 +22,7 @@ import re
 import sys
 
 
-NEURIPLO_TASKS_URL = "https://github.com/olibartfast/neuriplo-tasks"
+NEURIPLO_TASKS_URL = "https://github.com/neuriplo/neuriplo-tasks"
 NEURIPLO_TASKS_BLOB_URL = f"{NEURIPLO_TASKS_URL}/blob/master"
 
 
