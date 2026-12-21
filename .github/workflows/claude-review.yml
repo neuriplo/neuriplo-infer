@@ -2,7 +2,7 @@ name: Claude Review
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [main]
     types: [opened, synchronize, ready_for_review]
 
 concurrency:

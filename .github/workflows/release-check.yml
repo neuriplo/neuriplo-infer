@@ -2,9 +2,9 @@ name: Release Check
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
   push:
-    branches: [master]
+    branches: [main]
 
 jobs:
   release-validate:
@@ -19,12 +19,12 @@ jobs:
       - name: Install shared dependencies
         uses: ./.github/actions/install-linux-deps
 
-      - name: Verify release branch ancestry
+      - name: Verify main ancestry
         if: github.event_name == 'pull_request'
         run: |
-          git fetch --no-tags origin develop master
-          if ! git merge-base --is-ancestor origin/develop HEAD; then
-            echo "Release PR head must contain the current develop branch history." >&2
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "PR head must contain the current main branch history." >&2
             exit 1
           fi
 

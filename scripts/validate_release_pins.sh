@@ -11,7 +11,7 @@
 # neuriplo-infer release cadence, but videocapture may lag (e.g. stay at
 # v0.2.0 while the others move to v0.3.0). So this does NOT require the three
 # pins to be equal -- it only requires each to be a concrete semver tag
-# (vX.Y.Z), never a branch name like 'master' or 'develop', and to exist on
+# (vX.Y.Z), never a floating branch name, and to exist on
 # the sibling remote. That is what makes a tag checkout reproducible.
 #
 # Usage: scripts/validate_release_pins.sh <tag>
@@ -67,7 +67,7 @@ for entry in "NEURIPLO_VERSION=neuriplo" \
     continue
   fi
   if ! [[ "${val}" =~ ${semver_tag_regex} ]]; then
-    echo "::error::${key}=${val} is not a release tag. It must be a concrete vX.Y.Z tag, never a branch like 'master' or 'develop'." >&2
+    echo "::error::${key}=${val} is not a release tag. It must be a concrete vX.Y.Z tag, never a floating branch." >&2
     fail=1
     continue
   fi

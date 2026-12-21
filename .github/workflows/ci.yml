@@ -3,16 +3,13 @@ name: CI
 'on':
   push:
     branches:
-    - develop
-    - feature/**
+    - main
     paths-ignore:
     - '**.md'
     - docs/**
   pull_request:
     branches:
-    - develop
-    - master
-    - feature/**
+    - main
     paths-ignore:
     - '**.md'
     - docs/**

@@ -55,35 +55,35 @@
       "name": "neuriplo-tasks",
       "version": "v0.5.0",
       "ref": "7b7fbfbd4c0b695b8428958e796ba369c39638dd",
-      "url": "https://github.com/olibartfast/neuriplo-tasks",
+      "url": "https://github.com/neuriplo/neuriplo-tasks",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo",
       "version": "v0.8.0",
       "ref": "add7bd9c2b7a0e311c153d4f7a4057765e07e28f",
-      "url": "https://github.com/olibartfast/neuriplo",
+      "url": "https://github.com/neuriplo/neuriplo",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-infer",
       "version": "v0.8.0",
       "ref": "fcdff274a4a2e20d9022a86e753a169a7169fc18",
-      "url": "https://github.com/olibartfast/neuriplo-infer",
+      "url": "https://github.com/neuriplo/neuriplo-infer",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-kserve-client",
       "version": "v0.4.0",
       "ref": "e741f4286de61bf82b9d6925d2ce5da3a2ede5a7",
-      "url": "https://github.com/olibartfast/neuriplo-kserve-client",
+      "url": "https://github.com/neuriplo/neuriplo-kserve-client",
       "tag_resolves_to_ref": "yes"
     },
     {
       "name": "neuriplo-kserve-runtime",
       "version": "v0.3.2",
       "ref": "2f3b960a3e48ca57f60c4ac045533fcb9b77fc22",
-      "url": "https://github.com/olibartfast/neuriplo-kserve-runtime",
+      "url": "https://github.com/neuriplo/neuriplo-kserve-runtime",
       "tag_resolves_to_ref": "yes"
     },
     {

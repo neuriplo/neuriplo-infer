@@ -17,11 +17,10 @@
 # neuriplo-infer, but videocapture may lag (e.g. stay at v0.2.0). Each pin is
 # whatever release tag that sibling currently has -- they need NOT be equal.
 # The only hard rule, enforced by validate_release_pins.sh, is that every pin
-# is a concrete vX.Y.Z tag, never a branch like 'master' or 'develop'.
+# is a concrete vX.Y.Z tag, never a floating branch.
 #
-# After this script, you still need to (GitFlow): update CHANGELOG.md on
-# release/<version>, commit, merge release/<version> to master and tag, merge
-# back to develop, delete the release branch.
+# After this script, update CHANGELOG.md, commit on main, tag vX.Y.Z on main,
+# and publish the GitHub Release.
 
 set -euo pipefail
 
@@ -127,9 +126,9 @@ echo ""
 echo "==> Done. Next steps (GitFlow — see AGENTS.md):"
 echo "  1. Update CHANGELOG.md for ${TAG} (on release/${VERSION_NUM})."
 echo "  2. git commit -m 'release: ${TAG}'"
-echo "  3. Merge release/${VERSION_NUM} → master; tag ${TAG} on master."
-echo "  4. Merge release/${VERSION_NUM} → develop; delete release/${VERSION_NUM}."
-echo "  5. git push origin master develop ${TAG}"
+echo "  3. git tag -a ${TAG} -m 'Release ${TAG}'"
+echo "  4. git push origin main ${TAG}"
+echo "  5. ./scripts/publish_github_release.sh ${VERSION_NUM}"
 echo "  6. After Release Guard CI passes on the tag, create the GitHub Release:"
 echo "     gh release create ${TAG} --title ${TAG} --notes-file <CHANGELOG section>"
 echo ""

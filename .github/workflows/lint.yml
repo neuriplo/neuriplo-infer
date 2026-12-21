@@ -2,15 +2,19 @@ name: C++ Lint & Build
 
 on:
   push:
-    branches: [develop, 'feature/**']
+    branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
   pull_request:
-    branches: [develop, 'feature/**']
+    branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   format-check:

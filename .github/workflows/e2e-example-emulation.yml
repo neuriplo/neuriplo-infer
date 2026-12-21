@@ -2,7 +2,7 @@ name: E2E Example Emulation
 
 on:
   push:
-    branches: [develop, 'feature/**']
+    branches: [main]
     paths:
       - '.github/workflows/e2e-example-emulation.yml'
       - 'docker_run_inference_e2e_example.sh'
@@ -11,7 +11,7 @@ on:
       - 'data/**'
       - 'labels/**'
   pull_request:
-    branches: [develop, 'feature/**']
+    branches: [main]
     paths:
       - '.github/workflows/e2e-example-emulation.yml'
       - 'docker_run_inference_e2e_example.sh'
@@ -20,6 +20,10 @@ on:
       - 'data/**'
       - 'labels/**'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   dry-run-presets:

@@ -6,7 +6,7 @@ FROM ubuntu:${UBUNTU_VERSION} AS common_dependencies
 
 # Set environment variable to avoid interactive prompts
 ENV DEBIAN_FRONTEND=noninteractive
-ARG NEURIPLO_VERSIONS_URL=https://raw.githubusercontent.com/neuriplo/neuriplo/master/versions.env
+ARG NEURIPLO_VERSIONS_URL=https://raw.githubusercontent.com/neuriplo/neuriplo/main/versions.env
 
 # Install common dependencies
 RUN apt-get update && apt-get install -y \

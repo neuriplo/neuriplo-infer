@@ -33,8 +33,8 @@ RUN apt-get update && apt-get install -y \
 
 COPY VERSION /tmp/neuriplo-infer.VERSION
 
-RUN dependency_ref=develop && \
-    if grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' /tmp/neuriplo-infer.VERSION; then dependency_ref=master; fi && \
+RUN dependency_ref=main && \
+    if grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' /tmp/neuriplo-infer.VERSION; then dependency_ref=main; fi && \
     wget -q -O /tmp/versions.env "https://raw.githubusercontent.com/neuriplo/neuriplo/${dependency_ref}/versions.env"
 
 # Stage 2: Common backend environment

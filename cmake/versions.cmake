@@ -63,11 +63,7 @@ function(determine_shared_dependency_ref OUTPUT_VAR)
     get_current_branch_name(CURRENT_BRANCH)
 
     if(NOT "${CURRENT_BRANCH}" STREQUAL "")
-        if("${CURRENT_BRANCH}" STREQUAL "master")
-            set(SELECTED_REF "master")
-        else()
-            set(SELECTED_REF "develop")
-        endif()
+        set(SELECTED_REF "main")
 
         message(STATUS
             "Dependency ref '${SELECTED_REF}' selected from current branch "
@@ -76,11 +72,7 @@ function(determine_shared_dependency_ref OUTPUT_VAR)
         return()
     endif()
 
-    if(PROJECT_VERSION_RAW MATCHES "^[0-9]+\\.[0-9]+\\.[0-9]+$")
-        set(SELECTED_REF "master")
-    else()
-        set(SELECTED_REF "develop")
-    endif()
+    set(SELECTED_REF "main")
 
     message(STATUS
         "Dependency ref '${SELECTED_REF}' selected from project version "
@@ -110,7 +102,7 @@ determine_shared_dependency_ref(SHARED_DEPENDENCY_REF)
 # Resolve each sibling ref independently with the following precedence:
 #   1. -D override on the cmake command line
 #   2. Value pinned in versions.env (e.g. set on release tags for reproducibility)
-#   3. Auto-derived shared ref from branch / VERSION (develop or master)
+#   3. Auto-derived shared ref fallback (main)
 function(_resolve_sibling_ref VAR_NAME OVERRIDE_VAL ENV_VAL FALLBACK_VAL SOURCE_VAR)
     if(NOT "${OVERRIDE_VAL}" STREQUAL "")
         set(_RESOLVED "${OVERRIDE_VAL}")

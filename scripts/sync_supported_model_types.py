@@ -23,7 +23,7 @@ import sys
 
 
 NEURIPLO_TASKS_URL = "https://github.com/neuriplo/neuriplo-tasks"
-NEURIPLO_TASKS_BLOB_URL = f"{NEURIPLO_TASKS_URL}/blob/master"
+NEURIPLO_TASKS_BLOB_URL = f"{NEURIPLO_TASKS_URL}/blob/main"
 
 
 # ---------------------------------------------------------------------------
@@ -67,6 +67,14 @@ def absolutize_links(block: str) -> str:
     block = block.replace(
         "https://raw.githubusercontent.com/olibartfast/neuriplo-tasks",
         NEURIPLO_TASKS_URL.replace("github.com", "raw.githubusercontent.com"),
+    )
+    block = block.replace(
+        f"{NEURIPLO_TASKS_URL}/blob/master/",
+        f"{NEURIPLO_TASKS_URL}/blob/main/",
+    )
+    block = block.replace(
+        f"{NEURIPLO_TASKS_URL}/tree/master/",
+        f"{NEURIPLO_TASKS_URL}/tree/main/",
     )
     return re.sub(
         r"\]\((?!https?://|#|mailto:)\.?/?([^)\s]+)\)",
