@@ -4,81 +4,116 @@ name: CI
   push:
     branches:
     - main
+    tags:
+    - 'v*'
     paths-ignore:
     - '**.md'
     - docs/**
   pull_request:
     branches:
     - main
+    types: [opened, synchronize, reopened, labeled]
     paths-ignore:
     - '**.md'
     - docs/**
-# A pull request and its branch push share this key. Keep only the newest run.
+  schedule:
+    # Weekly extended run, skipped by ci-scope if main has no commit in 7 days.
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      full_matrix:
+        description: 'Run extended backend matrix'
+        type: boolean
+        default: true
+# A pull request and its branch push share this key. Keep only the newest run,
+# except when a full-ci label is added (must not cancel the fast gate) or a v*
+# tag is pushed (must not truncate a release build). Schedule runs use their
+# own group so a no-op check cannot cancel an in-progress push run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  group: >-
+    ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}${{ github.event_name == 'schedule' && '-schedule' || '' }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') && github.event.action != 'labeled' }}
 jobs:
+  ci-scope:
+    name: CI scope
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'full-ci' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run_fast: ${{ steps.decide.outputs.run_fast }}
+      run_extended: ${{ steps.decide.outputs.run_extended }}
+      matrix: ${{ steps.decide.outputs.matrix }}
+    steps:
+    - uses: actions/checkout@v4
+      if: ${{ github.event_name != 'schedule' }}
+
+    - uses: actions/checkout@v4
+      if: ${{ github.event_name == 'schedule' }}
+      with:
+        fetch-depth: 0
+
+    - name: Decide CI scope
+      id: decide
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        EVENT_ACTION: ${{ github.event.action }}
+        LABEL_NAME: ${{ github.event.label.name }}
+        PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        REF: ${{ github.ref }}
+        FULL_MATRIX: ${{ inputs.full_matrix }}
+      run: |
+        set -euo pipefail
+        run_fast=false
+        run_extended=false
+        if [[ "$EVENT_NAME" == "pull_request" ]]; then
+          if [[ "$EVENT_ACTION" == "labeled" ]]; then
+            if [[ "$LABEL_NAME" == "full-ci" ]]; then
+              run_extended=true
+            fi
+          else
+            run_fast=true
+            if [[ "$PR_LABELS" == *'"full-ci"'* ]]; then
+              run_extended=true
+            fi
+          fi
+        elif [[ "$REF" == refs/tags/v* ]]; then
+          run_fast=true
+          run_extended=true
+        elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          run_fast=true
+          if [[ "$FULL_MATRIX" == "true" ]]; then
+            run_extended=true
+          fi
+        elif [[ "$EVENT_NAME" == "schedule" ]]; then
+          if [[ -n "$(git log -1 --since='7 days ago' HEAD)" ]]; then
+            run_extended=true
+          fi
+        else
+          run_fast=true
+        fi
+        if [[ "$run_extended" == "true" ]]; then
+          matrix="$(python3 scripts/ci/ci_matrix.py --mode extended)"
+        elif [[ "$run_fast" == "true" ]]; then
+          matrix="$(python3 scripts/ci/ci_matrix.py --mode fast)"
+        else
+          matrix="[]"
+        fi
+        echo "run_fast=${run_fast}" >> "$GITHUB_OUTPUT"
+        echo "run_extended=${run_extended}" >> "$GITHUB_OUTPUT"
+        echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
+        echo "CI scope: event=${EVENT_NAME} action=${EVENT_ACTION} fast=${run_fast} extended=${run_extended} variants=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' "$matrix")"
+
   backend-builds:
     name: ${{ matrix.display }}
+    needs: ci-scope
+    if: ${{ needs.ci-scope.outputs.run_fast == 'true' || needs.ci-scope.outputs.run_extended == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ matrix.timeout }}
     strategy:
       fail-fast: true
       matrix:
-        include:
-        - variant: build-nert
-          display: Build & Test (NERT default)
-          timeout: 30
-        - variant: build-opencv-dnn
-          display: Build & Test (OPENCV_DNN)
-          timeout: 30
-        - variant: kserve-build-matrix
-          display: KServe (http+grpc)
-          timeout: 30
-          label: http+grpc
-          enable_kserve: 'ON'
-          enable_grpc: 'ON'
-          enable_local: 'ON'
-          install_grpc: true
-        - variant: kserve-build-matrix
-          display: KServe (http-only)
-          timeout: 30
-          label: http-only
-          enable_kserve: 'ON'
-          enable_grpc: 'OFF'
-          enable_local: 'ON'
-          install_grpc: false
-        - variant: kserve-build-matrix
-          display: KServe (local-only)
-          timeout: 30
-          label: local-only
-          enable_kserve: 'OFF'
-          enable_grpc: 'OFF'
-          enable_local: 'ON'
-          install_grpc: false
-        - variant: kserve-build-matrix
-          display: KServe (kserve-only)
-          timeout: 30
-          label: kserve-only
-          enable_kserve: 'ON'
-          enable_grpc: 'OFF'
-          enable_local: 'OFF'
-          install_grpc: false
-        - variant: build-onnxruntime
-          display: Build (ONNX_RUNTIME)
-          timeout: 360
-        - variant: build-libtorch-cpu
-          display: Build (LIBTORCH_CPU)
-          timeout: 360
-        - variant: build-libtensorflow
-          display: Build (LIBTENSORFLOW)
-          timeout: 360
-        - variant: build-tensorrt
-          display: Build (TENSORRT)
-          timeout: 360
-        - variant: build-openvino
-          display: Build (OPENVINO)
-          timeout: 360
+        include: ${{ fromJSON(needs.ci-scope.outputs.matrix) }}
     steps:
     - uses: actions/checkout@v4
       if: ${{ matrix.variant == 'build-opencv-dnn' || matrix.variant == 'build-nert' }}

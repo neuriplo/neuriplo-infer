@@ -1,0 +1,78 @@
+[
+  {
+    "variant": "build-nert",
+    "display": "Build & Test (NERT default)",
+    "timeout": 30,
+    "fast": true
+  },
+  {
+    "variant": "build-opencv-dnn",
+    "display": "Build & Test (OPENCV_DNN)",
+    "timeout": 30
+  },
+  {
+    "variant": "kserve-build-matrix",
+    "display": "KServe (http+grpc)",
+    "timeout": 30,
+    "label": "http+grpc",
+    "enable_kserve": "ON",
+    "enable_grpc": "ON",
+    "enable_local": "ON",
+    "install_grpc": true
+  },
+  {
+    "variant": "kserve-build-matrix",
+    "display": "KServe (http-only)",
+    "timeout": 30,
+    "label": "http-only",
+    "enable_kserve": "ON",
+    "enable_grpc": "OFF",
+    "enable_local": "ON",
+    "install_grpc": false
+  },
+  {
+    "variant": "kserve-build-matrix",
+    "display": "KServe (local-only)",
+    "timeout": 30,
+    "label": "local-only",
+    "enable_kserve": "OFF",
+    "enable_grpc": "OFF",
+    "enable_local": "ON",
+    "install_grpc": false
+  },
+  {
+    "variant": "kserve-build-matrix",
+    "display": "KServe (kserve-only)",
+    "timeout": 30,
+    "label": "kserve-only",
+    "enable_kserve": "ON",
+    "enable_grpc": "OFF",
+    "enable_local": "OFF",
+    "install_grpc": false
+  },
+  {
+    "variant": "build-onnxruntime",
+    "display": "Build (ONNX_RUNTIME)",
+    "timeout": 360
+  },
+  {
+    "variant": "build-libtorch-cpu",
+    "display": "Build (LIBTORCH_CPU)",
+    "timeout": 360
+  },
+  {
+    "variant": "build-libtensorflow",
+    "display": "Build (LIBTENSORFLOW)",
+    "timeout": 360
+  },
+  {
+    "variant": "build-tensorrt",
+    "display": "Build (TENSORRT)",
+    "timeout": 360
+  },
+  {
+    "variant": "build-openvino",
+    "display": "Build (OPENVINO)",
+    "timeout": 360
+  }
+]
