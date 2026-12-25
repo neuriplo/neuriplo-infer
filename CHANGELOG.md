@@ -6,15 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.13.3] - 2026-12-25
-
-### Fixed
-- CI build caches for the LibTorch and ONNX Runtime variants no longer restore stale `build/` directories across `neuriplo-tasks` pin bumps. Prefix restore keys could resurrect an older pinned `neuriplo-tasks` and compile the tag against the previous API. Build cache keys are now exact-hit and versioned (`buildcache-v2`).
-
 ## [0.13.2] - 2026-12-25
 
 ### Changed
 - Migrated to `neuriplo-tasks` `v0.10.0`: `PoseEstimation` / `PoseEstimation` result map to `HumanPoseEstimation2D` / `HumanPose2D`; routing, rendering, validation, CLI naming, tests, export paths, and generated model docs updated.
+
+### Fixed
+- Formatted the renamed test sources and made CI CMake build caches exact-hit, versioned (`buildcache-v2`), so LibTorch/ONNX Runtime jobs cannot restore a stale `build/` from an older `neuriplo-tasks` pin.
 
 ## [0.13.1] - 2026-12-19
 
@@ -1032,8 +1030,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dockerfiles source backend versions from neuriplo `versions.env`
 - Migrated from per-backend detector classes to unified `TaskInterface`/`TaskFactory` (via neuriplo-tasks)
 
-[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.3...HEAD
-[0.13.3]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.2...v0.13.3
+[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.2...HEAD
 [0.13.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.1...v0.13.2
 [0.13.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.0...v0.13.1
 [0.12.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.7...v0.12.0
