@@ -416,10 +416,10 @@ TEST(KserveEnvelope, RejectsAnEnvelopeThatDisagreesWithTheTaskType) {
                    EnvelopeVariant::Detection, TaskType::InstanceSegmentation,
                    "yoloseg"),
                std::runtime_error);
-  EXPECT_THROW(
-      neuriplo_infer::requireEnvelopeMatchesTask(
-          EnvelopeVariant::Detection, TaskType::HumanPoseEstimation2D, "yolov8pose"),
-      std::runtime_error);
+  EXPECT_THROW(neuriplo_infer::requireEnvelopeMatchesTask(
+                   EnvelopeVariant::Detection, TaskType::HumanPoseEstimation2D,
+                   "yolov8pose"),
+               std::runtime_error);
 }
 
 TEST(KserveEnvelope, AcceptsAnEnvelopeThatMatchesTheTaskType) {

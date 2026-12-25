@@ -74,10 +74,11 @@ TEST_F(ModelValidationRecorder, KeepsInt64TensorTypeWithoutFloatConversion) {
 TEST_F(ModelValidationRecorder, HandlesEveryResultVariant) {
   PredictionRecorder recorder(path_);
   const std::vector<Result> values = {
-      Classification{},           Detection{},       OpenVocabDetection{},
-      InstanceSegmentation{},     OpticalFlow{},     VideoClassification{},
-      HumanPose2D{},           DepthEstimation{}, GaussianSplatting{},
-      ImageUnderstanding{"a dog"}};
+      Classification{},     Detection{},
+      OpenVocabDetection{}, InstanceSegmentation{},
+      OpticalFlow{},        VideoClassification{},
+      HumanPose2D{},        DepthEstimation{},
+      GaussianSplatting{},  ImageUnderstanding{"a dog"}};
   for (const auto &value : values) {
     EXPECT_TRUE(recorder.result(value).contains("kind"));
   }
