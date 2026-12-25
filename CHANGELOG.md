@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.13.2] - 2026-12-25
+
+### Changed
+- Migrated to `neuriplo-tasks` `v0.10.0`: `PoseEstimation` / `PoseEstimation` result map to `HumanPoseEstimation2D` / `HumanPose2D`; routing, rendering, validation, CLI naming, tests, export paths, and generated model docs updated.
+
 ## [0.13.1] - 2026-12-19
 
 ### Fixed
@@ -1022,7 +1027,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dockerfiles source backend versions from neuriplo `versions.env`
 - Migrated from per-backend detector classes to unified `TaskInterface`/`TaskFactory` (via neuriplo-tasks)
 
-[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.1...HEAD
+[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.2...HEAD
+[0.13.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.1...v0.13.2
 [0.13.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.0...v0.13.1
 [0.12.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.7...v0.12.0
 [0.11.7]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.6...v0.11.7
