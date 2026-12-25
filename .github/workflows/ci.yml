@@ -133,7 +133,7 @@ jobs:
         # prefix restore would bring back _deps fetched at an older pin,
         # which then fails the model-type sync check and silently builds
         # against the previous sibling release.
-        key: ${{ runner.os }}-${{ matrix.variant }}-${{ hashFiles('CMakeLists.txt', 'app/CMakeLists.txt', 'versions.env') }}
+        key: ${{ runner.os }}-${{ matrix.variant }}-buildcache-v2-${{ hashFiles('CMakeLists.txt', 'app/CMakeLists.txt', 'versions.env') }}
       if: ${{ matrix.variant == 'build-opencv-dnn' || matrix.variant == 'build-nert' }}
     - name: Configure
       run: |
@@ -297,9 +297,8 @@ jobs:
       uses: actions/cache@v4
       with:
         path: build
-        key: ${{ runner.os }}-onnxruntime-${{ env.ORT_VERSION }}-${{ hashFiles('CMakeLists.txt', 'app/CMakeLists.txt', 'versions.env')
+        key: ${{ runner.os }}-onnxruntime-${{ env.ORT_VERSION }}-buildcache-v2-${{ hashFiles('CMakeLists.txt', 'app/CMakeLists.txt', 'versions.env')
           }}
-        restore-keys: ${{ runner.os }}-onnxruntime-${{ env.ORT_VERSION }}-
       if: ${{ matrix.variant == 'build-onnxruntime' }}
     - name: Configure
       run: |
@@ -350,9 +349,8 @@ jobs:
       uses: actions/cache@v4
       with:
         path: build
-        key: ${{ runner.os }}-libtorch-cpu-${{ env.LIBTORCH_VERSION }}-${{ hashFiles('CMakeLists.txt', 'app/CMakeLists.txt',
+        key: ${{ runner.os }}-libtorch-cpu-${{ env.LIBTORCH_VERSION }}-buildcache-v2-${{ hashFiles('CMakeLists.txt', 'app/CMakeLists.txt',
           'versions.env') }}
-        restore-keys: ${{ runner.os }}-libtorch-cpu-${{ env.LIBTORCH_VERSION }}-
       if: ${{ matrix.variant == 'build-libtorch-cpu' }}
     - name: Configure
       run: |
