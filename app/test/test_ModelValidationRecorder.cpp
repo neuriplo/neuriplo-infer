@@ -76,7 +76,7 @@ TEST_F(ModelValidationRecorder, HandlesEveryResultVariant) {
   const std::vector<Result> values = {
       Classification{},           Detection{},       OpenVocabDetection{},
       InstanceSegmentation{},     OpticalFlow{},     VideoClassification{},
-      PoseEstimation{},           DepthEstimation{}, GaussianSplatting{},
+      HumanPose2D{},           DepthEstimation{}, GaussianSplatting{},
       ImageUnderstanding{"a dog"}};
   for (const auto &value : values) {
     EXPECT_TRUE(recorder.result(value).contains("kind"));

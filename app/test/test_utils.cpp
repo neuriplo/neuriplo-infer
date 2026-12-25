@@ -101,7 +101,7 @@ TEST(TaskRouting, MirrorsNeuriploTasksContractAliases) {
   EXPECT_EQ(getTaskTypeForModel("edgecrafter-seg"),
             neuriplo_tasks::TaskType::InstanceSegmentation);
   EXPECT_EQ(getTaskTypeForModel("ecpose-small"),
-            neuriplo_tasks::TaskType::PoseEstimation);
+            neuriplo_tasks::TaskType::HumanPoseEstimation2D);
   EXPECT_EQ(getTaskTypeForModel("resnet50"),
             neuriplo_tasks::TaskType::Classification);
   EXPECT_EQ(getTaskTypeForModel("my_tensorflow_model"),
@@ -152,7 +152,7 @@ TEST(TaskRouting, RoutesYoloDepthFamilyToDepthEstimation) {
   EXPECT_EQ(getTaskTypeForModel("yolo11-seg"),
             neuriplo_tasks::TaskType::InstanceSegmentation);
   EXPECT_EQ(getTaskTypeForModel("vitpose"),
-            neuriplo_tasks::TaskType::PoseEstimation);
+            neuriplo_tasks::TaskType::HumanPoseEstimation2D);
   EXPECT_EQ(getTaskTypeForModel("yolo26"), neuriplo_tasks::TaskType::Detection);
 
   // TaskFactory only routes YOLO-prefixed depth types and Depth-Anything-V2;

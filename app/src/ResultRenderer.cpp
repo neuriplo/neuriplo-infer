@@ -218,7 +218,7 @@ void renderPoseEstimationResults(
       {7, 9},   {6, 8},   {8, 10},  {5, 11}, {6, 12}, {11, 12},
       {11, 13}, {13, 15}, {12, 14}, {14, 16}};
 
-  forEachResultOfType<neuriplo_tasks::PoseEstimation>(
+  forEachResultOfType<neuriplo_tasks::HumanPose2D>(
       results, [&](const auto &pose) {
         for (const auto &[i, j] : skeleton) {
           if (i < pose.keypoints.size() && j < pose.keypoints.size()) {
@@ -389,7 +389,7 @@ void DefaultResultRenderer::render(
   case neuriplo_tasks::TaskType::OpticalFlow:
     renderOpticalFlowResults(results, image);
     break;
-  case neuriplo_tasks::TaskType::PoseEstimation:
+  case neuriplo_tasks::TaskType::HumanPoseEstimation2D:
     renderPoseEstimationResults(results, image, context.confidence_threshold);
     break;
   case neuriplo_tasks::TaskType::DepthEstimation:

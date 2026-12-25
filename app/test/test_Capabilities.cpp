@@ -49,7 +49,7 @@ neuriplo_tasks::TaskType taskTypeForId(const std::string &id) {
     return TaskType::OpticalFlow;
   }
   if (id == "pose_estimation") {
-    return TaskType::PoseEstimation;
+    return TaskType::HumanPoseEstimation2D;
   }
   if (id == "depth_estimation") {
     return TaskType::DepthEstimation;

@@ -1023,8 +1023,8 @@ std::string taskTypeName(neuriplo_tasks::TaskType task_type) {
     return "InstanceSegmentation";
   case neuriplo_tasks::TaskType::VideoClassification:
     return "VideoClassification";
-  case neuriplo_tasks::TaskType::PoseEstimation:
-    return "PoseEstimation";
+  case neuriplo_tasks::TaskType::HumanPoseEstimation2D:
+    return "HumanPoseEstimation2D";
   case neuriplo_tasks::TaskType::DepthEstimation:
     return "DepthEstimation";
   case neuriplo_tasks::TaskType::OpenVocabDetection:

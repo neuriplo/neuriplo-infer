@@ -51,7 +51,7 @@ neuriplo_tasks::TaskType getTaskTypeForModel(const std::string &model_type) {
   if (normalized == "vitpose" || contains(normalized, "pose") ||
       (startsWith(normalized, "rfdetr") &&
        (contains(normalized, "keypoint") || contains(normalized, "kpt")))) {
-    return neuriplo_tasks::TaskType::PoseEstimation;
+    return neuriplo_tasks::TaskType::HumanPoseEstimation2D;
   }
   // Depth estimation: Depth-Anything-V2 plus the YOLO26 depth family added in
   // neuriplo-tasks v0.8.0 (any YOLO-prefixed model type containing `depth`).

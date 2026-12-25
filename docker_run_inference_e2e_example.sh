@@ -486,7 +486,7 @@ print('Exported to', dest)
         EXTRA_REQUIREMENTS=()
         EXPORT_COMMANDS=(
             "${PYTHON_BIN} -m venv \"${NEURIPLO_TASKS_DIR}/environments/vitpose-export\""
-            "source \"${NEURIPLO_TASKS_DIR}/environments/vitpose-export/bin/activate\" && pip install -r \"${NEURIPLO_TASKS_DIR}/export/requirements.txt\" onnx onnxruntime && ${PYTHON_BIN} \"${NEURIPLO_TASKS_DIR}/export/pose_estimation/vitpose/export_vitpose_to_onnx.py\" --output \"${WEIGHTS_DIR}/${MODEL_BASENAME}.onnx\""
+            "source \"${NEURIPLO_TASKS_DIR}/environments/vitpose-export/bin/activate\" && pip install -r \"${NEURIPLO_TASKS_DIR}/export/requirements.txt\" onnx onnxruntime && ${PYTHON_BIN} \"${NEURIPLO_TASKS_DIR}/export/human_pose_estimation_2d/vitpose/export_vitpose_to_onnx.py\" --output \"${WEIGHTS_DIR}/${MODEL_BASENAME}.onnx\""
         )
         RUNTIME_EXTRA_ARGS=()
         ;;
@@ -547,7 +547,7 @@ print('Exported to', dest)
         EXTRA_REQUIREMENTS=()
         EXPORT_COMMANDS=(
             "${PYTHON_BIN} -m venv \"${NEURIPLO_TASKS_DIR}/environments/rfdetr-keypoint-export\""
-            "source \"${NEURIPLO_TASKS_DIR}/environments/rfdetr-keypoint-export/bin/activate\" && pip install --upgrade pip && pip install -r \"${NEURIPLO_TASKS_DIR}/export/requirements.txt\" onnx onnxruntime rfdetr && ${PYTHON_BIN} \"${NEURIPLO_TASKS_DIR}/export/pose_estimation/rfdetr/export_keypoint.py\" --model_type preview --output_dir \"${WEIGHTS_DIR}\" --simplify"
+            "source \"${NEURIPLO_TASKS_DIR}/environments/rfdetr-keypoint-export/bin/activate\" && pip install --upgrade pip && pip install -r \"${NEURIPLO_TASKS_DIR}/export/requirements.txt\" onnx onnxruntime rfdetr && ${PYTHON_BIN} \"${NEURIPLO_TASKS_DIR}/export/human_pose_estimation_2d/rfdetr/export_keypoint.py\" --model_type preview --output_dir \"${WEIGHTS_DIR}\" --simplify"
         )
         RUNTIME_EXTRA_ARGS=()
         ;;

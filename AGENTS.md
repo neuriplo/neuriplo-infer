@@ -248,7 +248,7 @@ python3 scripts/sync_supported_model_types.py --neuriplo-tasks-readme <path> --c
 
 Keep routing rules aligned with TaskFactory, preferring matching substring rules
 where the factory uses them (for example, `find("pose")` and `find("seg")`), so
-model-family prefixes such as `ecpose` or `yolo*pose` reach `PoseEstimation`
+model-family prefixes such as `ecpose` or `yolo*pose` reach `HumanPoseEstimation2D`
 instead of the `Detection` default.
 
 When adding a preset to `docker_run_inference_e2e_example.sh`, also add it to

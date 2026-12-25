@@ -144,7 +144,7 @@ public:
                     {"score", r.class_confidence},
                     {"label", r.action_label},
                     {"frame_scores", r.frame_scores}};
-          } else if constexpr (std::is_same_v<T, PoseEstimation>) {
+          } else if constexpr (std::is_same_v<T, HumanPose2D>) {
             json points = json::array();
             for (const auto &point : r.keypoints) {
               points.push_back({{"x", point.x},

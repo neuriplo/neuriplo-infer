@@ -11,7 +11,7 @@ Task-specific guides (use the export index for additional model-specific recipes
 * [Instance Segmentation](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/segmentation/InstanceSegmentation.md)
 * [Optical Flow](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/optical_flow/OpticalFlow.md)
 * [Keypoint Matching](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/keypoint_matching/README.md)
-* [Pose Estimation](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/pose_estimation/PoseEstimation.md)
+* [Pose Estimation](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/human_pose_estimation_2d/HumanPoseEstimation2D.md)
 * [Depth Estimation](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/depth_estimation/DepthEstimation.md)
 * [Open-Vocabulary Detection](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/open_vocab_detection/OWLv2.md)
 * [Video Classification](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/video_classification/VideoClassification.md)

@@ -418,7 +418,7 @@ TEST(KserveEnvelope, RejectsAnEnvelopeThatDisagreesWithTheTaskType) {
                std::runtime_error);
   EXPECT_THROW(
       neuriplo_infer::requireEnvelopeMatchesTask(
-          EnvelopeVariant::Detection, TaskType::PoseEstimation, "yolov8pose"),
+          EnvelopeVariant::Detection, TaskType::HumanPoseEstimation2D, "yolov8pose"),
       std::runtime_error);
 }
 
