@@ -259,6 +259,22 @@ if(NEURIPLO_TASKS_HAS_GAZE_MONO3D)
 endif()
 unset(_NEURIPLO_TASKS_RESULT_TYPES)
 
+# Feature-detect DA3 metric-depth focal plumbing added after v0.10.1
+# (neuriplo_tasks::TaskConfig::focal_length_px). App code that names the field
+# must gate on NEURIPLO_TASKS_HAS_DA3_METRIC so pinned release tags without it
+# still build; the macro follows automatically once the pin carries the field.
+set(NEURIPLO_TASKS_HAS_DA3_METRIC FALSE)
+file(READ "${neuriplo-tasks_SOURCE_DIR}/include/neuriplo/tasks/core/task_config.hpp"
+     _NEURIPLO_TASKS_TASK_CONFIG)
+if(_NEURIPLO_TASKS_TASK_CONFIG MATCHES "focal_length_px")
+    set(NEURIPLO_TASKS_HAS_DA3_METRIC TRUE)
+endif()
+message(STATUS "neuriplo-tasks DA3 metric focal plumbing: ${NEURIPLO_TASKS_HAS_DA3_METRIC}")
+if(NEURIPLO_TASKS_HAS_DA3_METRIC)
+    add_compile_definitions(NEURIPLO_TASKS_HAS_DA3_METRIC=1)
+endif()
+unset(_NEURIPLO_TASKS_TASK_CONFIG)
+
 # VideoCapture is deliberately not given OpenCV here. Up to v0.3.0 it expected
 # its consumer to supply OpenCV, because cv::Mat was in its public frame API.
 # Since v0.4.0 the frame API is videocapture::Frame and OpenCV is an internal

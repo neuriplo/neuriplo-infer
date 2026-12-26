@@ -133,6 +133,13 @@ json parameterCatalog() {
         {"value_type", "enum"},
         {"default", "mask"},
         {"values", {"mask", "polygon"}}}},
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+      {"focal_length_px",
+       {{"cli_flag", "focal_length_px"},
+        {"value_type", "number"},
+        {"default", 0.0},
+        {"minimum", 0.0}}},
+#endif
       {"batch",
        {{"cli_flag", "batch"},
         {"value_type", "integer"},
@@ -236,6 +243,10 @@ json executionWorkflows() {
 
 json taskCapabilities() {
   const std::vector<std::string> image_or_video{"image", "video"};
+  std::vector<std::string> depth_parameters{"batch", "input_sizes"};
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+  depth_parameters.emplace_back("focal_length_px");
+#endif
 
   json capabilities = json::array(
       {taskCapability(
@@ -317,10 +328,22 @@ json taskCapabilities() {
                                    "batch", "input_sizes"})),
        taskCapability(
            "depth_estimation",
-           {{"depth_anything_v2", {"depth-anything-v2"}, {}, {}, {}},
-            {"yolo-depth", {"yolo26n-depth"}, {"yolo*depth*"}, {}, {}}},
-           image_or_video, 1, 1,
-           withVideoRunParameters({"batch", "input_sizes"})),
+           {
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+               {"da3-metric",
+                {"da3metric-large", "depth-anything-3-metric"},
+                {"da3*metric*", "*depthanything3*metric*"},
+                {"focal_length_px"},
+                {}},
+#endif
+               {"da3",
+                {"depth-anything-3", "da3-small", "da3mono-large"},
+                {"da3*", "*depthanything3*"},
+                {},
+                {}},
+               {"depth_anything_v2", {"depth-anything-v2"}, {}, {}, {}},
+               {"yolo-depth", {"yolo26n-depth"}, {"yolo*depth*"}, {}, {}}},
+           image_or_video, 1, 1, withVideoRunParameters(depth_parameters)),
        taskCapability("open_vocabulary_detection",
                       {{"owlv2",
                         {"owlvit"},

@@ -33,6 +33,8 @@ struct AppConfig {
   float confidenceThreshold{0.25f};
   float nmsThreshold{0.45f};
   float maskThreshold{0.50f};
+  // Focal length in pixels at model input resolution for DA3 metric depth.
+  float focalLengthPx{0.0f};
   // Instance-segmentation representation: "mask" (default) or "polygon".
   std::string segmentationOutput{"mask"};
   // Whether --segmentation_output was given, as opposed to defaulted. A server

@@ -153,6 +153,39 @@ TEST(CapabilitiesContract, AdvertisesRoutedAliasesAndFamilies) {
   EXPECT_TRUE(containsString(matchanything.at("patterns"), "matchanything*"));
 }
 
+TEST(CapabilitiesContract, AdvertisesDepthAnything3Models) {
+  const json capabilities = buildCapabilities();
+  const json &depth = findById(capabilities.at("tasks"), "depth_estimation");
+  const json &da3 = findById(depth.at("models"), "da3");
+
+  for (const char *alias : {"depth-anything-3", "da3-small", "da3mono-large"}) {
+    EXPECT_TRUE(containsString(da3.at("aliases"), alias)) << alias;
+  }
+  EXPECT_TRUE(containsString(da3.at("patterns"), "da3*"));
+  EXPECT_TRUE(containsString(da3.at("patterns"), "*depthanything3*"));
+
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+  const json &catalog = capabilities.at("parameters");
+  ASSERT_TRUE(catalog.contains("focal_length_px"));
+  EXPECT_EQ(catalog.at("focal_length_px").at("cli_flag"), "focal_length_px");
+  EXPECT_EQ(catalog.at("focal_length_px").at("value_type"), "number");
+  EXPECT_EQ(catalog.at("focal_length_px").at("default"), 0.0);
+  EXPECT_EQ(catalog.at("focal_length_px").at("minimum"), 0.0);
+  EXPECT_TRUE(
+      containsString(depth.at("parameters").at("optional"), "focal_length_px"));
+
+  const json &metric = findById(depth.at("models"), "da3-metric");
+  for (const char *alias : {"da3metric-large", "depth-anything-3-metric"}) {
+    EXPECT_TRUE(containsString(metric.at("aliases"), alias)) << alias;
+  }
+  EXPECT_TRUE(containsString(metric.at("parameters").at("required"),
+                             "focal_length_px"));
+#else
+  EXPECT_FALSE(capabilities.at("parameters").contains("focal_length_px"));
+  EXPECT_THROW(findById(depth.at("models"), "da3-metric"), std::runtime_error);
+#endif
+}
+
 TEST(CapabilitiesContract, ParameterReferencesResolve) {
   const json capabilities = buildCapabilities();
   const json &catalog = capabilities.at("parameters");

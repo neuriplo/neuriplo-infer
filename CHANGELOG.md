@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Depth Anything 3 metric-depth CLI wiring: `--focal_length_px` maps to `TaskConfig::focal_length_px` for `da3metric-large` / `depth-anything-3-metric`, with validation, capability advertisement (`da3` and `da3-metric` models), documentation in `docs/DepthEstimation.md`, tests, and CPU ONNX Runtime `DA3METRIC-LARGE` evidence. CMake feature-detects the field so the current `neuriplo-tasks` v0.10.1 pin still builds and tests; on that pin the flag is rejected until a tasks release carrying focal plumbing is pinned.
+
 ## [0.13.3] - 2026-12-26
 
 ### Added

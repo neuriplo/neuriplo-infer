@@ -112,6 +112,10 @@ TEST(TaskRouting, MirrorsNeuriploTasksContractAliases) {
             neuriplo_tasks::TaskType::DepthEstimation);
   EXPECT_EQ(getTaskTypeForModel("da3-small"),
             neuriplo_tasks::TaskType::DepthEstimation);
+  EXPECT_EQ(getTaskTypeForModel("da3metric-large"),
+            neuriplo_tasks::TaskType::DepthEstimation);
+  EXPECT_EQ(getTaskTypeForModel("depth-anything-3-metric"),
+            neuriplo_tasks::TaskType::DepthEstimation);
   // Gaze estimation and monocular 3D detection: without sibling support
   // they fail fast naming the family; with it they route to the new tasks.
   // std::invalid_argument surfaces as exit 1 + failure report at every
