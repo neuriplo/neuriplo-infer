@@ -106,7 +106,7 @@ and the [neuriplo-tasks export tools](https://github.com/neuriplo/neuriplo-tasks
 | [Supported model types](docs/generated/supported-model-types.md) | Every `--type` string and its task |
 | [Export instructions](docs/ExportInstructions.md) | Producing model files for each backend |
 | [VLM image understanding](docs/VLMImageUnderstanding.md) | Vision-language models via llama.cpp |
-| [Keypoint matching](docs/KeypointMatching.md) | SuperPoint + LightGlue pair inference |
+| [Keypoint matching](docs/KeypointMatching.md) | SuperPoint + LightGlue, MatchAnything pair inference |
 | [Model pyramid](docs/ModelPyramid.md) | Running several models in one pipeline |
 | [MCP adapter](docs/McpAdapter.md) | Stdio MCP tooling for agent hosts |
 | [Slurm backend coverage](docs/SlurmBackendCoverage.md) | Cluster-based backend validation |
@@ -122,8 +122,8 @@ and the [neuriplo-tasks export tools](https://github.com/neuriplo/neuriplo-tasks
 
 ## Contributing
 
-`develop` is the integration branch and `master` is release-only: branch
-`feature/*` from `develop` and open pull requests into `develop`. Run the tests with:
+`main` is the trunk branch: branch `feat/*` from `main` and open pull requests
+into `main` (see `neuriplo-platform` ADR 0016). Run the tests with:
 
 ```bash
 cmake -S . -B build-test -DENABLE_APP_TESTS=ON -DCMAKE_BUILD_TYPE=Release
