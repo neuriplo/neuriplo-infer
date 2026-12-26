@@ -4,6 +4,7 @@
 #include "utils.hpp"
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <filesystem>
 #include <glog/logging.h>
 #include <iostream>
@@ -58,6 +59,8 @@ const std::string CommandLineParser::params =
     "detectors/segmenters) }"
     "{ mask_threshold | 0.50   | Mask binarization threshold (instance "
     "segmentation) }"
+    "{ focal_length_px | 0 | Focal length in pixels at model input "
+    "resolution for Depth Anything 3 metric models }"
     "{ segmentation_output so | mask | segmentation representation: mask or "
     "polygon }"
     "{ batch b | 1 | Batch size}"
@@ -357,6 +360,7 @@ AppConfig CommandLineParser::parseCommandLineArguments(int argc, char *argv[]) {
   config.confidenceThreshold = parser.get<float>("min_confidence");
   config.nmsThreshold = parser.get<float>("nms_threshold");
   config.maskThreshold = parser.get<float>("mask_threshold");
+  config.focalLengthPx = parser.get<float>("focal_length_px");
   config.segmentationOutput = parser.get<std::string>("segmentation_output");
   config.segmentation_output_explicit =
       provided.count("segmentation_output") > 0;
@@ -641,6 +645,19 @@ void CommandLineParser::validateArguments(
     LOG(ERROR) << "--segmentation_output must be either 'mask' or 'polygon'";
     std::exit(1);
   }
+
+  const float focalLengthPx = parser.get<float>("focal_length_px");
+  if (!std::isfinite(focalLengthPx) || focalLengthPx < 0.0f) {
+    LOG(ERROR) << "--focal_length_px must be finite and >= 0";
+    std::exit(1);
+  }
+#ifndef NEURIPLO_TASKS_HAS_DA3_METRIC
+  if (focalLengthPx > 0.0f) {
+    LOG(ERROR) << "--focal_length_px requires a neuriplo-tasks revision with "
+                  "DA3 metric depth support";
+    std::exit(1);
+  }
+#endif
 
   validateEnsembleArguments(parser);
 

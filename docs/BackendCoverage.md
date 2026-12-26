@@ -56,6 +56,7 @@ contain the model type and, when different, the example preset.
 | Pose estimation (`vitpose`) | P | P | DR | P | B | B | B |
 | Pose estimation (`rfdetrpose`, `rfdetr_keypoint`) | P | P | P | P | P | P | B |
 | Depth estimation (`depth_anything_v2`) | P | P | P | P | B | P | B |
+| Depth estimation (`da3metric-large`, no app preset) | U | U | P | U | U | U | U |
 | Gaze estimation (`ethxgaze`) | U | U | U | P | U | U | U |
 | Monocular 3D detection (`urbanomni`) | U | U | U | P | U | U | U |
 | Open-vocabulary detection (`owlv2`) | P | P | P | P | B | P | B |
@@ -86,6 +87,7 @@ contain the model type and, when different, the example preset.
 | Pose estimation (`yolo11pose`) | U | P | U | U | N/A | U |
 | Pose estimation (`rfdetrpose`, `rfdetr_keypoint`) | U | U | P | P | N/A | P |
 | Depth estimation (`depth_anything_v2`) | U | U | P | U | N/A | P |
+| Depth estimation (`da3metric-large`, no app preset) | U | U | U | U | N/A | U |
 | Gaze estimation (`ethxgaze`) | U | U | U | U | N/A | U |
 | Monocular 3D detection (`urbanomni`) | U | U | U | U | N/A | U |
 | Open-vocabulary detection (`owlv2`) | U | U | U | U | N/A | P |
@@ -107,7 +109,7 @@ Test counts below are from those runs, not fresh results for the current branch.
 | Backend | Tested version | Recorded checks | Notes |
 | --- | --- | --- | --- |
 | DNN | OpenCV 5.0.0, built from source | App 191/191; backend 80/80 | Coverage is for 5.x. Distribution-provided 4.6 cannot load the current test models. |
-| ORT | 1.19.2 CPU; 1.28.0 CPU | 179/179 (1.19.2); 149/149 app tests with KServe OFF (1.28.0, 2026-12-26) | Used a local SDK for 1.19.2 because the pinned 1.28.0 download was unavailable. 1.28.0 MatchAnything EfficientLoFTR e2e: 596 Capitol matches at 0.25, 261 at 0.5, render checked; see `docs/evidence/ort-matchanything-2026-12-26.json`. |
+| ORT | 1.19.2 CPU; 1.28.0 CPU | 179/179 (1.19.2); 149/149 app tests with KServe OFF (1.28.0, 2026-12-26); 153/153 CTest tests (2026-12-26, local unreleased tasks) | Used a local SDK for 1.19.2 because the pinned 1.28.0 download was unavailable. 1.28.0 MatchAnything EfficientLoFTR e2e: 596 Capitol matches at 0.25, 261 at 0.5, render checked; see `docs/evidence/ort-matchanything-2026-12-26.json`. 1.28.0 DA3Metric-Large e2e with unreleased `neuriplo-tasks` main: `--focal_length_px=500`, metric `8.4205..91.1072 m` raw / `7.2283..91.1697 m` frame-resized, render checked; see `docs/evidence/ort-da3-metric-2026-12-26.json`. |
 | TRT | 11.2.1.2, NGC `tensorrt:26.08` | CI image build passed; detection, segmentation, and keypoint runs passed | Engines rebuilt from ONNX; `trtexec` 11.2 no longer accepts `--fp16`. Jetson Orin ARM64 (Ubuntu 24.04, TRT 10.16.2, JetPack R39) gated 2026-11-26: `rtdetrv4`, `rtdetr`, `rtdetr-l`, `yolov8n`, `resnet50`, `depth_anything_v2`, `owlv2`, `vitpose`, `raft_large` (static 1x3x520x960 export; dynamic-axes ONNX fails TRT 10.16 tactic selection), and `videomae-base` (P 2026-11-27 after the video-classification output fix: per-window logging + render save; top-1 grooming dog on a dog clip), and `ecseg_s` (native EdgeCrafter export; exact-GELU converts fine on TRT) engines built with local `trtexec` 10.16.2 — detection runs render-checked dog/bicycle/car, classifier cross-checked top-1 malamute on dog.jpg — see `docs/evidence/trt-rtdetrv4-2026-11-26.json`, `trt-rtdetr-2026-11-26.json`, `trt-yolov8-2026-11-26.json`, `trt-resnet50-2026-11-26.json`, `trt-rtdetrul-2026-11-26.json`, `trt-depth-2026-11-26.json`, `trt-owlv2-2026-11-26.json`, `trt-vitpose-2026-11-26.json`, `trt-raft-2026-11-26.json`, `trt-videomae-2026-11-26.json`, `trt-ecseg-2026-11-26.json`. Gaze (ptgaze ETH-XGaze resnet18) and monocular 3D (UrbanOmniDetect yolo11n-p2) gated 2026-11-28 on the same Orin stack: render-checked arrow/readout and cuboid wireframes on fresh media; evidence in `specs/2026-11-27-neuriplo-tasks-develop-matrix/validation.md`. |
 | TRC | LibTorch 2.14 CPU | 134/134 | RF-DETR uses AOTInductor (`.pt2`); other results use TorchScript. KServe disabled because of a protobuf conflict. |
 | OV | OpenVINO 2026.3.0 | Live inference passed; unit tests unavailable | Unit-test executable fails to link; CI also builds with tests disabled. `rtdetr` gated 2026-11-25 on the x86_64 OpenVINO worker (exit 0, render-checked dog/bicycle/car) — see `docs/evidence/ov-rtdetr-2026-11-25.json`. |
@@ -157,6 +159,15 @@ not built in CI; gates are local and recorded in the GGML packet.
   `zju-community/matchanything_eloftr` (static 832x832 input) is decoded;
   other MatchAnything backbones such as RoMa and dynamic-resolution exports
   remain unverified until their ONNX contract is probed.
+- **DA3 metric depth:** only the verified `depth-anything/DA3METRIC-LARGE`
+  static 504x504 export was exercised, on CPU ONNX Runtime 1.28.0 with a local
+  unreleased `neuriplo-tasks` main checkout (`0b6e8cf`). The v0.10.1 pin lacks
+  `TaskConfig::focal_length_px`; the app feature-detects it and rejects a
+  positive `--focal_length_px` on older tasks. Other DA3 metric variants,
+  dynamic-resolution exports, nested any-view models, and non-ORT backends
+  remain unverified. The upstream exporter's zero-dummy trace freezes the
+  sky-clipping branch; the metric formula is applied to the ONNX raw head
+  output.
 
 ## Remaining coverage
 
@@ -168,6 +179,10 @@ not built in CI; gates are local and recorded in the GGML packet.
 - Gate MatchAnything beyond CPU ONNX Runtime (NERT, OpenCV DNN, TensorRT,
   OpenVINO) and probe other MatchAnything backbones/exports; CPU ORT is the
   only verified cell (see `docs/evidence/ort-matchanything-2026-12-26.json`).
+- Gate DA3 metric depth beyond CPU ONNX Runtime (NERT, OpenCV DNN, TensorRT,
+  OpenVINO) and test dynamic-resolution exports; CPU ORT with unreleased
+  `neuriplo-tasks` main is the only verified cell (see
+  `docs/evidence/ort-da3-metric-2026-12-26.json`).
 - Test EdgeCrafter segmentation and torchvision ResNet on OpenCV DNN 5.x.
 - Add a Gaussian-splatting example; no preset exists yet.
 - Build and test the app with MIGraphX on supported AMD/ROCm hardware.

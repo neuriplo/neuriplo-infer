@@ -36,6 +36,7 @@ TEST(ParseCommandLineArguments, Basic) {
   // Defaults
   EXPECT_FLOAT_EQ(config.nmsThreshold, 0.45f);
   EXPECT_FLOAT_EQ(config.maskThreshold, 0.50f);
+  EXPECT_FLOAT_EQ(config.focalLengthPx, 0.0f);
 }
 
 TEST(ParseCommandLineArguments, CapabilitiesDoesNotRequireRunArguments) {
@@ -73,6 +74,51 @@ TEST(ParseCommandLineArguments, ThresholdFlags) {
   // Mask stays the default representation when the flag is absent.
   EXPECT_EQ(config.segmentationOutput, "mask");
 }
+
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+TEST(ParseCommandLineArguments, FocalLengthPxFlag) {
+  const char *argv[] = {"program", "--type=da3metric-large",
+                        "--source=input.jpg", "--weights=model.onnx",
+                        "--focal_length_px=500"};
+  int argc = sizeof(argv) / sizeof(argv[0]);
+  touchFile("input.jpg");
+  touchFile("model.onnx");
+  AppConfig config = CommandLineParser::parseCommandLineArguments(
+      argc, const_cast<char **>(argv));
+
+  EXPECT_FLOAT_EQ(config.focalLengthPx, 500.0f);
+}
+#endif
+
+TEST(ParseCommandLineArguments, FocalLengthPxRejectsNegative) {
+  const char *argv[] = {"program", "--type=da3metric-large",
+                        "--source=input.jpg", "--weights=model.onnx",
+                        "--focal_length_px=-1"};
+  int argc = sizeof(argv) / sizeof(argv[0]);
+  touchFile("input.jpg");
+  touchFile("model.onnx");
+
+  EXPECT_EXIT(CommandLineParser::parseCommandLineArguments(
+                  argc, const_cast<char **>(argv)),
+              ::testing::ExitedWithCode(1),
+              "--focal_length_px must be finite and >= 0");
+}
+
+#ifndef NEURIPLO_TASKS_HAS_DA3_METRIC
+TEST(ParseCommandLineArguments, FocalLengthPxRequiresMetricDepthSupport) {
+  const char *argv[] = {"program", "--type=da3metric-large",
+                        "--source=input.jpg", "--weights=model.onnx",
+                        "--focal_length_px=500"};
+  int argc = sizeof(argv) / sizeof(argv[0]);
+  touchFile("input.jpg");
+  touchFile("model.onnx");
+
+  EXPECT_EXIT(CommandLineParser::parseCommandLineArguments(
+                  argc, const_cast<char **>(argv)),
+              ::testing::ExitedWithCode(1),
+              "requires a neuriplo-tasks revision with DA3 metric depth");
+}
+#endif
 
 TEST(ParseCommandLineArguments, SegmentationOutputFlag) {
   const char *argv[] = {"program", "--type=yoloseg", "--source=input.mp4",

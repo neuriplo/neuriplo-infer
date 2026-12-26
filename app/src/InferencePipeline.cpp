@@ -150,6 +150,9 @@ neuriplo_tasks::TaskConfig buildTaskConfig(const AppConfig &config) {
   task_config.confidence_threshold = config.confidenceThreshold;
   task_config.nms_threshold = config.nmsThreshold;
   task_config.mask_threshold = config.maskThreshold;
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+  task_config.focal_length_px = config.focalLengthPx;
+#endif
   task_config.segmentation_output =
       config.segmentationOutput == "polygon"
           ? neuriplo_tasks::SegmentationOutput::Polygon

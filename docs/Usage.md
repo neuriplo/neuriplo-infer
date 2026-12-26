@@ -75,6 +75,7 @@ neuriplo-infer --capabilities
 | `--mmproj=<path>` | — | Image understanding / VLM: multimodal projector GGUF (llama.cpp). |
 | `--output_format`, `--sample_stride`, `--max_frames` | — | Reserved: not implemented by the image understanding task in this release, and rejected when set. Image understanding takes one still image (or no `--source` for a text-only prompt). |
 | `--num_frames`, `--nf=<n>` | `0` | Frames per clip for video classification; `0` uses the model default (16 for VideoMAE). |
+| `--focal_length_px=<px>` | `0` (unset) | Depth Anything 3 metric depth (`da3metric-*`): positive focal length in pixels at the model input resolution (average of `fx`/`fy` after resizing camera intrinsics to the model input). Required for metric models; ignored by other tasks. Requires a `neuriplo-tasks` revision containing `TaskConfig::focal_length_px`; builds against the v0.10.1 pin reject a positive value. See [DepthEstimation.md](DepthEstimation.md). |
 
 ### Output and measurement
 
@@ -137,6 +138,10 @@ defaults and examples in
 ./neuriplo-infer --type=owlv2 --weights=models/owlv2.onnx --source=data/dog.jpg \
   --text_prompts='cat;dog;bus' --tokenizer_vocab=models/owlv2/vocab.json \
   --tokenizer_merges=models/owlv2/merges.txt --min_confidence=0.2
+
+# Depth Anything 3 metric depth (needs neuriplo-tasks with focal_length_px)
+./neuriplo-infer --type=da3metric-large --weights=models/da3metric-large-504.onnx \
+  --source=data/dog.jpg --focal_length_px=500
 
 # Inspect a model without a source
 ./neuriplo-infer --type=yolo --weights=models/yolo11n.onnx --export_metadata

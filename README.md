@@ -107,6 +107,7 @@ and the [neuriplo-tasks export tools](https://github.com/neuriplo/neuriplo-tasks
 | [Export instructions](docs/ExportInstructions.md) | Producing model files for each backend |
 | [VLM image understanding](docs/VLMImageUnderstanding.md) | Vision-language models via llama.cpp |
 | [Keypoint matching](docs/KeypointMatching.md) | SuperPoint + LightGlue, MatchAnything pair inference |
+| [Depth estimation](docs/DepthEstimation.md) | Depth Anything V2/3 relative and metric depth, focal-length scaling |
 | [Model pyramid](docs/ModelPyramid.md) | Running several models in one pipeline |
 | [MCP adapter](docs/McpAdapter.md) | Stdio MCP tooling for agent hosts |
 | [Slurm backend coverage](docs/SlurmBackendCoverage.md) | Cluster-based backend validation |

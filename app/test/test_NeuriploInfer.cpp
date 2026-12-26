@@ -39,6 +39,20 @@ TEST(NeuriploInferTaskConfig, DefaultThresholdsRoundtrip) {
   EXPECT_FLOAT_EQ(task_config.mask_threshold, 0.50f);
 }
 
+TEST(NeuriploInferTaskConfig, FocalLengthRoundtrip) {
+#ifdef NEURIPLO_TASKS_HAS_DA3_METRIC
+  AppConfig config;
+  config.focalLengthPx = 500.0f;
+
+  neuriplo_tasks::TaskConfig task_config;
+  task_config.focal_length_px = config.focalLengthPx;
+
+  EXPECT_FLOAT_EQ(task_config.focal_length_px, 500.0f);
+#else
+  GTEST_SKIP() << "Requires neuriplo-tasks with TaskConfig::focal_length_px";
+#endif
+}
+
 TEST(NeuriploInferTaskConfig, OpenVocabFieldsRoundtrip) {
   AppConfig config;
   config.textPrompts = {"cat", "dog"};
