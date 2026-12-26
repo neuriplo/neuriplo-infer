@@ -8,6 +8,13 @@ an image or video, and get annotated results — on the backend of your choice.
 
 > 🚧 Status: Under Development — expect frequent updates.
 
+> **Always use a tagged release.** Do not depend on or build from branch tips
+> (`main`, `master`, `develop`, or feature branches); check out a release tag
+> from the [releases](https://github.com/neuriplo/neuriplo-infer/releases) page
+> or pin that tag in `FetchContent` or `versions.env`. Branch tips are
+> development snapshots and are not guaranteed to be compatible across
+> repositories.
+
 ## Key Features
 
 - **Multiple Computer Vision Tasks**: Supported via the [neuriplo-tasks library](https://github.com/neuriplo/neuriplo-tasks/) (Object Detection, Open-Vocabulary Detection, Classification, Instance Segmentation, Video Classification, Optical Flow, Pose Estimation, Depth Estimation, Gaze Estimation, Monocular 3D Detection, Gaussian Splatting, Image Understanding / VLM, Keypoint Matching)
@@ -25,6 +32,7 @@ Ubuntu). Runs on CPU; no GPU required.
 ```bash
 git clone https://github.com/neuriplo/neuriplo-infer.git
 cd neuriplo-infer
+git checkout "$(git describe --tags --abbrev=0)"  # always use a tagged release
 
 # 1. Get a model: export YOLO11n to ONNX
 python3 -m venv environments/export && . environments/export/bin/activate
