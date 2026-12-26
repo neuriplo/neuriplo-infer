@@ -26,19 +26,19 @@ Constitution files, feature-packet templates, and the procedure docs live in
 
 `CHANGELOG.md` `[Unreleased]` holds the server-side ensemble mode, the YOLO26
 depth routing, `--segmentation_output`, and the neuriplo-tasks v0.8.0 pin. That is
-a release's worth of user-visible change sitting on `develop`.
+a release's worth of user-visible change sitting on `main`.
 
 - Depends on: nothing in this list
-- Done when: a `release/*` branch bumps `VERSION` and pins via
-  `scripts/cut_release.sh`, `scripts/validate_release_pins.sh` passes, the tag is
-  pushed, Publish GitHub Release has run, and
-  `git rev-list --left-right --count origin/develop...origin/master` is `0 0`.
+- Done when: a release PR from a short-lived branch bumps `VERSION` and pins via
+  `scripts/cut_release.sh`, `scripts/validate_release_pins.sh` passes, the PR
+  merges to `main`, the verified commit is tagged and pushed, and the GitHub
+  Release is published.
 - After the release is published: close issues
   [#38](https://github.com/olibartfast/neuriplo-infer/issues/38) and
   [#39](https://github.com/olibartfast/neuriplo-infer/issues/39) if the README
   quickstart / docs split is in it, replying in English and Chinese with links to
   the README quickstart, platform table, and `docs/Deployment.md`. Not on merge to
-  `develop` — the maintainer wants them closed only by a release.
+  `main` — the maintainer wants them closed only by a release.
 
 ## Phase 3 — Typed errors in `neuriplo-kserve-client` · not started
 
@@ -199,7 +199,7 @@ subgraph-reshaping patch and reconverted artifact. RF-DETR presets now use
 the native LiteRT exporter; old generic converter files remain unsupported.
 `rtdetrul` OpenVINO currently passes with ORT parity.
 See [validation](2026-11-04-known-bad-backends/validation.md). The backend
-patch still needs normal GitFlow delivery and a released dependency pin.
+patch still needs normal trunk-based delivery and a released dependency pin.
 
 ## Backend validation — local routes pass, parallel Slurm pending
 
@@ -216,7 +216,7 @@ availability. No release pin or cluster configuration changes were made.
 Maintainer-requested prerequisite to the next release: default to CPU NERT,
 keep explicit backend selections, correct the default-backend documentation,
 and add NERT build/test CI. Merged through PR #102; all 11 CI configurations
-and develop lint/E2E passed. See
+and main lint/E2E passed. See
 [requirements](2026-11-05-nert-default-ci/requirements.md) and
 [validation](2026-11-05-nert-default-ci/validation.md).
 

@@ -32,7 +32,7 @@ Never copy a version number out of them into prose:
   `NEURIPLO_INFER_WITH_DISPLAY` (default OFF).
 - Siblings (`neuriplo-tasks`, `neuriplo`, `videocapture`, `neuriplo-kserve-client`)
   arrive through `FetchContent`, pinned to concrete `vX.Y.Z` tags in `versions.env`.
-  A branch pin (`master`, `develop`) is a release-blocking error —
+  A branch pin (`main`, `master`, `develop`) is a release-blocking error —
   `scripts/validate_release_pins.sh` and `release-guard.yml` enforce it.
 - Configure-time switches that features must keep working:
   `DEFAULT_BACKEND`, `NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS`,
@@ -69,11 +69,11 @@ through `CommandLineParser` → `NeuriploInfer` → `InferencePipelineBuilder` �
 
 ## Workflow
 
-- GitFlow, with `master` as the release branch and `develop` as integration.
-  `feature/*` branches from `develop` and merges back by PR; releases and
-  hotfixes are the only PRs into `master`, and every merge into `master` is
-  back-merged into `develop` immediately. `AGENTS.md` holds the full procedure;
-  [`README.md`](README.md#merging-a-feature-branch) holds the step-by-step
+- Trunk-based development on `main` (platform ADR 0016): short-lived `feat/*`,
+  `fix/*`, or `chore/*` branches from `main` land through PRs into `main`.
+  Releases tag verified `main` commits; optional `release/vX.Y` branches exist
+  only for targeted historical patches. `AGENTS.md` holds the full procedure;
+  [`specs/README.md`](README.md#merging-a-change-branch) holds the step-by-step
   merge.
 - Agent commits carry a `Co-Authored-By` trailer naming agent, model, and vendor.
 
@@ -98,7 +98,8 @@ dependency would make one task convenient:
   links to it rather than embedding it.
 - **No GUI, no server, no daemon.** This is a CLI. Serving belongs to
   `neuriplo-kserve-runtime`; the UI belongs to `neuriplo-ui`.
-- **No trunk-based or `main`-only workflow.** Do not propose one.
+- **No long-lived `develop`/`master` integration branches.** `main` is the
+  single trunk; use short-lived `feat/*`, `fix/*`, or `chore/*` branches.
 - **No silent CLI breakage.** Flags are removed or repurposed only as a reviewed
   contract change with a `CHANGELOG.md` entry.
 - **No Windows-specific code paths.** Native Windows builds are best-effort with

@@ -49,9 +49,8 @@ independently, including `neuriplo-kserve-client`, in this order:
 
 1. An explicit CMake `-D<REPO>_VERSION=<ref>` override.
 2. The corresponding pin in [`versions.env`](../versions.env).
-3. A shared fallback: `master` on the `master` branch, `develop` on other
-   branches. Detached checkouts use `master` for a plain release version and
-   `develop` otherwise.
+3. A shared fallback: `main` when no explicit sibling ref is provided. Detached
+   checkouts use `main` for a plain release version.
 
 Different sibling refs are supported and logged, not rejected. With concrete
 pins present, switching the app branch does not replace them with branch refs.
