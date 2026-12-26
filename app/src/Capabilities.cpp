@@ -288,8 +288,14 @@ json taskCapabilities() {
                       withVideoRunParameters(
                           {"labels", "num_frames", "batch", "input_sizes"})),
        taskCapability("keypoint_matching",
-                      {{"lightglue", {}, {"lightglue*"}, {}, {}}}, {"image"}, 2,
-                      2, {"min_confidence", "batch", "input_sizes"}),
+                      {{"lightglue", {}, {"lightglue*"}, {}, {}},
+                       {"matchanything",
+                        {"matchanything-eloftr"},
+                        {"matchanything*"},
+                        {},
+                        {}}},
+                      {"image"}, 2, 2,
+                      {"min_confidence", "batch", "input_sizes"}),
        taskCapability("optical_flow", {{"raft", {}, {}, {}, {}}}, {"image"}, 2,
                       -1, {"input_sizes"}),
        taskCapability(

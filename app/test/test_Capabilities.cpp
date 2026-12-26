@@ -145,6 +145,12 @@ TEST(CapabilitiesContract, AdvertisesRoutedAliasesAndFamilies) {
   EXPECT_TRUE(containsString(yolo_pose.at("patterns"), "yolo*pose*"));
   const json &rfdetr_pose = findById(pose.at("models"), "rfdetrpose");
   EXPECT_TRUE(containsString(rfdetr_pose.at("patterns"), "rfdetr*pose*"));
+
+  const json &keypoint = findById(tasks, "keypoint_matching");
+  const json &matchanything = findById(keypoint.at("models"), "matchanything");
+  EXPECT_TRUE(
+      containsString(matchanything.at("aliases"), "matchanything-eloftr"));
+  EXPECT_TRUE(containsString(matchanything.at("patterns"), "matchanything*"));
 }
 
 TEST(CapabilitiesContract, ParameterReferencesResolve) {

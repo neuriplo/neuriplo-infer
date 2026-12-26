@@ -1,7 +1,7 @@
 # Backend coverage
 
 Tested model and backend combinations in `neuriplo-infer`.
-**Results last updated: 2026-11-28.** Some results use local, unreleased
+**Results last updated: 2026-12-26.** Some results use local, unreleased
 fixes; see [tested environments](#environments) and [known limitations](#known-limitations).
 
 Each binary uses the local backend selected at build time (`DEFAULT_BACKEND`).
@@ -62,6 +62,7 @@ contain the model type and, when different, the example preset.
 | Image understanding (`gemma4`) | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
 | Gaussian splatting (`lgm`/`grm`, no preset) | N/A | U | U | U | B | B | U |
 | Keypoint matching (`SuperPoint + LightGlue`, no app preset) | U | U | P | P | U | U | U |
+| Keypoint matching (`matchanything_eloftr`, no app preset) | U | U | P | U | U | U | U |
 
 ### Additional runtimes and remote execution
 
@@ -91,6 +92,7 @@ contain the model type and, when different, the example preset.
 | Image understanding (`gemma4`) | N/A | U | N/A | N/A | P | U |
 | Gaussian splatting (`lgm`/`grm`, no preset) | U | U | U | U | N/A | U |
 | Keypoint matching (`SuperPoint + LightGlue`, no app preset) | U | U | U | U | N/A | U |
+| Keypoint matching (`matchanything_eloftr`, no app preset) | U | U | U | U | N/A | U |
 
 ## Environments
 
@@ -105,7 +107,7 @@ Test counts below are from those runs, not fresh results for the current branch.
 | Backend | Tested version | Recorded checks | Notes |
 | --- | --- | --- | --- |
 | DNN | OpenCV 5.0.0, built from source | App 191/191; backend 80/80 | Coverage is for 5.x. Distribution-provided 4.6 cannot load the current test models. |
-| ORT | 1.19.2 CPU | 179/179 | Used a local SDK because the pinned 1.28.0 download was unavailable. Rendered outputs checked. |
+| ORT | 1.19.2 CPU; 1.28.0 CPU | 179/179 (1.19.2); 149/149 app tests with KServe OFF (1.28.0, 2026-12-26) | Used a local SDK for 1.19.2 because the pinned 1.28.0 download was unavailable. 1.28.0 MatchAnything EfficientLoFTR e2e: 596 Capitol matches at 0.25, 261 at 0.5, render checked; see `docs/evidence/ort-matchanything-2026-12-26.json`. |
 | TRT | 11.2.1.2, NGC `tensorrt:26.08` | CI image build passed; detection, segmentation, and keypoint runs passed | Engines rebuilt from ONNX; `trtexec` 11.2 no longer accepts `--fp16`. Jetson Orin ARM64 (Ubuntu 24.04, TRT 10.16.2, JetPack R39) gated 2026-11-26: `rtdetrv4`, `rtdetr`, `rtdetr-l`, `yolov8n`, `resnet50`, `depth_anything_v2`, `owlv2`, `vitpose`, `raft_large` (static 1x3x520x960 export; dynamic-axes ONNX fails TRT 10.16 tactic selection), and `videomae-base` (P 2026-11-27 after the video-classification output fix: per-window logging + render save; top-1 grooming dog on a dog clip), and `ecseg_s` (native EdgeCrafter export; exact-GELU converts fine on TRT) engines built with local `trtexec` 10.16.2 — detection runs render-checked dog/bicycle/car, classifier cross-checked top-1 malamute on dog.jpg — see `docs/evidence/trt-rtdetrv4-2026-11-26.json`, `trt-rtdetr-2026-11-26.json`, `trt-yolov8-2026-11-26.json`, `trt-resnet50-2026-11-26.json`, `trt-rtdetrul-2026-11-26.json`, `trt-depth-2026-11-26.json`, `trt-owlv2-2026-11-26.json`, `trt-vitpose-2026-11-26.json`, `trt-raft-2026-11-26.json`, `trt-videomae-2026-11-26.json`, `trt-ecseg-2026-11-26.json`. Gaze (ptgaze ETH-XGaze resnet18) and monocular 3D (UrbanOmniDetect yolo11n-p2) gated 2026-11-28 on the same Orin stack: render-checked arrow/readout and cuboid wireframes on fresh media; evidence in `specs/2026-11-27-neuriplo-tasks-develop-matrix/validation.md`. |
 | TRC | LibTorch 2.14 CPU | 134/134 | RF-DETR uses AOTInductor (`.pt2`); other results use TorchScript. KServe disabled because of a protobuf conflict. |
 | OV | OpenVINO 2026.3.0 | Live inference passed; unit tests unavailable | Unit-test executable fails to link; CI also builds with tests disabled. `rtdetr` gated 2026-11-25 on the x86_64 OpenVINO worker (exit 0, render-checked dog/bicycle/car) — see `docs/evidence/ov-rtdetr-2026-11-25.json`. |
@@ -151,6 +153,10 @@ not built in CI; gates are local and recorded in the GGML packet.
 - **KServe:** HTTP has passing results; gRPC is blocked by a server error.
   Classification, video, optical flow, and image-understanding serving still
   need testing. See [KServe compatibility](KserveCompatibility.md).
+- **MatchAnything:** only the verified `transformers` EfficientLoFTR export
+  `zju-community/matchanything_eloftr` (static 832x832 input) is decoded;
+  other MatchAnything backbones such as RoMa and dynamic-resolution exports
+  remain unverified until their ONNX contract is probed.
 
 ## Remaining coverage
 
@@ -159,6 +165,9 @@ not built in CI; gates are local and recorded in the GGML packet.
   deserializes the weights path and does not build from ONNX in-process
   (yolov8n/rtdetr `.onnx` fail with a serialization magic-tag error). `rtdetrv4`, `rtdetr`, `rtdetr-l`, `yolov8n`, `resnet50`, `depth_anything_v2`, `owlv2`, `vitpose`, and `raft_large`, and `ecseg_s` are now gated on Jetson Orin (TRT 10.16.2); all local-table TRT cells with available exports are now covered — remaining: x86_64 NGC TRT 11.2 live runs.
 - Add repeatable Torch and OpenVINO examples for the manual `--backend` runs.
+- Gate MatchAnything beyond CPU ONNX Runtime (NERT, OpenCV DNN, TensorRT,
+  OpenVINO) and probe other MatchAnything backbones/exports; CPU ORT is the
+  only verified cell (see `docs/evidence/ort-matchanything-2026-12-26.json`).
 - Test EdgeCrafter segmentation and torchvision ResNet on OpenCV DNN 5.x.
 - Add a Gaussian-splatting example; no preset exists yet.
 - Build and test the app with MIGraphX on supported AMD/ROCm hardware.

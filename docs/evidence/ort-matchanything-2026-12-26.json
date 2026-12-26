@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-26",
+  "scope": "ONNX Runtime CPU e2e gate for MatchAnything EfficientLoFTR (`matchanything`); promotes the ORT cell of `Keypoint matching (matchanything_eloftr, no app preset)` from U to P. P covers this model + environment only.",
+  "node": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "cpu": "AMD Ryzen 7 5700U"
+  },
+  "build": {
+    "repo": "neuriplo-infer",
+    "commit": "12d302e (branch feat/matchanything-decoder with working-tree changes)",
+    "flags": "-DCMAKE_BUILD_TYPE=Release -DDEFAULT_BACKEND=ONNX_RUNTIME -DNEURIPLO_INFER_ENABLE_KSERVE=OFF -DENABLE_APP_TESTS=ON -DFETCHCONTENT_SOURCE_DIR_NEURIPLO-TASKS=/home/oli/repos/neuriplo-tasks",
+    "binary": "build-matchanything-ort/app/neuriplo-infer",
+    "binary_sha256": "bf8cf56113483de99fb1706a482181e94b42948583ae552fc7daafd10e611058",
+    "pins": "local neuriplo-tasks branch change/matchanything-decoder (unreleased MatchAnything decoder), local neuriplo checkout, ONNX Runtime 1.28.0 CPU"
+  },
+  "model": {
+    "path": "/tmp/opencode/matchanything/model_832.onnx",
+    "sha256": "5a194621522f1ea34f089df014e6b01811371de81b550f69d080ab36a7535d40",
+    "bytes": 69207505,
+    "source": "transformers zju-community/matchanything_eloftr, exported with neuriplo-tasks/export/keypoint_matching/export_matchanything.py (opset 18)",
+    "input": "pixel_values [1, 2, 3, 832, 832] float32",
+    "outputs": "matches [1, 2, 10816] int64, matching_scores [1, 2, 10816] float32, keypoints [1, 2, 10816, 2] float32"
+  },
+  "gate": {
+    "type": "matchanything",
+    "alias_checked": "MatchAnything-EloFTR",
+    "source": "data/keypoint-matching-phototourism-capitol-98169888-3347710852.jpg,data/keypoint-matching-phototourism-capitol-26757027-6717084061.jpg",
+    "source_sha256": [
+      "8ed3a68939b922bc2362b1d8051c24d2ca03be6a431fcc7c423e157012debd5a",
+      "05ad1e66d7fee2f9e11766160522ad823f1fcc0ab8a5740a6c89b1765228ea32"
+    ],
+    "flags": "--batch=1 --min_confidence=0.25 --use-gpu=false",
+    "exit": 0,
+    "matches_above_threshold": 596,
+    "threshold_check": "same pair at --min_confidence=0.5 -> 261 matches",
+    "alias_check": "MatchAnything-EloFTR on the Sacre-Coeur pair -> 251 matches at 0.25",
+    "stages_ms": {
+      "model_load": 369.721695,
+      "preprocess": 32.140734,
+      "inference": 20305.202921,
+      "postprocess": 0.102351,
+      "render": 168.24398
+    },
+    "run_report": "data/output/run_report.json",
+    "render": "data/output/processed_matchanything_local.png",
+    "render_sha256": "d48ec2be48229feaf3d36920227d9babeb5ce373bb6c2637ab27ef16561f0c2d",
+    "checked": "render inspected: matches draw across the Capitol dome/facade and columns; run report status success; 596 matched pairs above 0.25",
+    "app_tests": "149/149 CTest tests passed on 2026-12-26 (KServe OFF, ORT 1.28.0, local tasks decoder)"
+  }
+}
