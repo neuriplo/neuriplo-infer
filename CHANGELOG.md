@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.13.3] - 2026-12-26
+
+### Added
+- MatchAnything keypoint-matching support in the existing `--type=matchanything` / `MatchAnything-EloFTR` flow, verified against the `transformers` EfficientLoFTR export `zju-community/matchanything_eloftr`: `preprocess()` packs the `pixel_values [1, 2, 3, 832, 832]` pair, and `postprocess()` decodes the transposed dense match grids with cross-index pairing and original-image rescaling. Advertised in `--capabilities`, documented in `docs/KeypointMatching.md`, and pinned to `neuriplo-tasks` v0.10.1 along with synced supported-model docs and ORT CPU coverage evidence.
+
 ## [0.13.2] - 2026-12-25
 
 ### Changed
@@ -1030,7 +1035,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dockerfiles source backend versions from neuriplo `versions.env`
 - Migrated from per-backend detector classes to unified `TaskInterface`/`TaskFactory` (via neuriplo-tasks)
 
-[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.2...HEAD
+[Unreleased]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.3...HEAD
+[0.13.3]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.2...v0.13.3
 [0.13.2]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.1...v0.13.2
 [0.13.1]: https://github.com/neuriplo/neuriplo-infer/compare/v0.13.0...v0.13.1
 [0.12.0]: https://github.com/neuriplo/neuriplo-infer/compare/v0.11.7...v0.12.0

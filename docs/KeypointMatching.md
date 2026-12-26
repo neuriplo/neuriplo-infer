@@ -41,10 +41,9 @@ single-image workflows and are not supported for this pair workflow.
 
 ## MatchAnything (EfficientLoFTR)
 
-MatchAnything requires a neuriplo-tasks checkout containing
+MatchAnything requires `neuriplo-tasks` v0.10.1 or later, which contains
 `MatchAnythingPreprocessor` and `MatchAnythingPostprocessor` (see
-`specs/2026-12-26-matchanything-decoder`; the current pinned v0.10.0 does not
-include the decoder yet, so build from the new release or a local checkout). The verified export is the
+`specs/2026-12-26-matchanything-decoder`). The verified export is the
 `transformers` EfficientLoFTR model
 [`zju-community/matchanything_eloftr`](https://huggingface.co/zju-community/matchanything_eloftr);
 export and probe instructions live in the
