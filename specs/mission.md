@@ -50,7 +50,7 @@ A change is good for the mission when, after it:
   not merely present in the upstream inventory.
 - `--capabilities` output still validates and still describes reality.
 - The E2E presets in `docker_run_inference_e2e_example.sh` still run.
-- `master`, `develop`, and the release tag can converge on one commit.
+- The release tag identifies a verified commit on `main`.
 
 ## Tone
 

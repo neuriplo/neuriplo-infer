@@ -37,28 +37,22 @@ type" below):
    + environment only — never promote a cell on code inspection or
    compilation alone.
 
-## Repository workflow (GitFlow — mandatory)
+## Repository workflow (trunk-based — mandatory)
 
-Agents must follow the [Atlassian GitFlow workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
-The branch naming and merge rules below apply to all agents. In this
-repo GitFlow **`main`** is **`master`**; **`develop`** is the integration branch.
+All `neuriplo` repositories standardize on trunk-based development on `main`
+(platform ADR 0016; `neuriplo-platform` `.agents/rules/always-apply.md` and
+`ops/policies.yaml`). The branch and release rules below apply to all agents.
 
-- **`feature/*` / `feat/*`** — branch from `develop`; merge back to `develop` via PR. Never
-  target `master`.
-- **`release/*`** — branch from `develop` when preparing a version; only release
-  fixes/docs (no new features). Merge to `master`, tag `vX.Y.Z`, then merge the
-  same branch back into `develop` and delete it locally and on `origin`.
-- **`hotfix/*`** — branch from `master` for production patches; merge to `master`
-  (tag), then merge back into `develop` and delete it locally and on `origin`.
-- Pull requests into `master` are release or hotfix merges only.
-- **Back-merge immediately after every merge into `master`.** The merge commit
-  created on `master` must be merged back into `develop` right away
-  (`git checkout develop && git merge master && git push`), so `master`,
-  `develop`, and the release tag converge on the same commit. `develop` being
-  even one commit behind `master` is a workflow violation — verify with
-  `git rev-list --left-right --count origin/develop...origin/master` (must be `0 0`).
+- **`main`** — the single integration, default, and always-releasable trunk.
+- **`feat/*`, `fix/*`, `chore/*`** — short-lived branches from `main`; open PRs
+  into `main` and delete the branch locally and on `origin` after merge.
+- **`release/vX.Y`** — optional historical maintenance branch only for a
+  targeted patch after `main` has advanced incompatibly; never a second
+  integration branch. Tag verified commits on `main` (`vX.Y.Z`) and delete the
+  maintenance branch once its tag and GitHub Release exist.
+- Never force-push `main` or move a published tag.
 
-Release prep on `release/<version>`:
+Release prep on a short-lived branch from `main`:
 
 - Update `CHANGELOG.md` and run `scripts/cut_release.sh <version>` (bumps
   `VERSION` and sibling pins in `versions.env`).
@@ -67,23 +61,19 @@ Release prep on `release/<version>`:
   must move.
 - Run `scripts/validate_release_pins.sh vX.Y.Z` (same check as the pre-push hook
   and `release-guard.yml` CI).
-- After pushing the tag, **Release Guard** validates pins; then create the GitHub
-  Release with `gh release create vX.Y.Z` using that version's `CHANGELOG.md`
-  section as notes (the auto-publish workflow was removed in `66cc42c`). A
-  pushed git tag alone does not appear on the
+- Merge the pinned release commit through PR review into `main`; tag that
+  verified commit. After pushing the tag, **Release Guard** validates pins;
+  then create the GitHub Release with `gh release create vX.Y.Z` using that
+  version's `CHANGELOG.md` section as notes (the auto-publish workflow was
+  removed in `66cc42c`). A pushed git tag alone does not appear on the
   Releases page.
-- Without concrete pins, checking out an old neuriplo-infer tag fetches sibling
-  `master` at fetch time — builds drift.
-
-Do not suggest trunk-based or `main`-only workflows for this repository.
-Never commit feature work directly to `develop` or `master`, and never force-push
-`master`. GitFlow applies to the coding repos listed in
-`neuriplo-platform/ops/policies.yaml`; the architecture control plane
-`neuriplo-platform` uses `main` independently.
+- Without concrete pins, checking out an old neuriplo-infer tag fetches a
+  sibling branch at fetch time — builds drift. Every pin must be a concrete
+  `vX.Y.Z` tag.
 
 ### Before committing, pushing, or opening a PR
 
-1. Confirm the branch matches the change type and the target follows the rules above.
+1. Confirm the branch matches the change type and targets `main`.
 2. Run owning-repo validation before committing.
 3. Verify before every push: clang-format check on all touched files, build of affected targets, and the relevant tests green. Never push with known-red checks. Skip verification only when the user explicitly asks for `[skip ci]`.
 4. Only commit or push when the user explicitly asks.
@@ -91,27 +81,22 @@ Never commit feature work directly to `develop` or `master`, and never force-pus
 
 ### Cleanup after integration
 
-- Delete merged `feature/*` / `feat/*` branches locally and on `origin`.
-- After a release or hotfix is merged to `master`, tagged, and back-merged into
-  `develop`, delete its topic branch locally and on `origin`. Do not leave
-  finished release/hotfix branches on the remote.
-- Use the `master` tag (`vX.Y.Z`) as the immutable release ref, rather than a
-  lingering release branch.
-- Do not push a release branch solely to watch CI when `develop` CI covers the
-  same commits; prefer the `develop`/`master` results unless the user asks for
-  a release-branch PR.
-- If the repo bumps a development `VERSION` after release, do so on `develop`.
-
-For example, after release integration and the immediate `master` back-merge:
+- Delete merged `feat/*`, `fix/*`, and `chore/*` branches locally and on
+  `origin`.
+- Keep tags (`vX.Y.Z`) as immutable release records; do not leave finished
+  topic branches on the remote.
+- If the repo bumps a development `VERSION` after release, do it through a
+  short-lived PR into `main`.
 
 ```bash
-git checkout develop
-git branch -d release/X.Y.Z
-git push origin --delete release/X.Y.Z
+git checkout main
+git pull --ff-only origin main
+git branch -d feat/<name>
+git push origin --delete feat/<name>
 git branch -a
 ```
 
-Confirm the branch listing contains no finished release/hotfix branch.
+Confirm the branch listing contains no finished change branch.
 
 ## Agent Commit Signing
 
@@ -148,7 +133,7 @@ Focus on:
 Avoid:
 - Trivial style-only comments
 - Major rewrites unless clearly justified
-- Workflow suggestions that bypass `develop` as the integration branch
+- Workflow suggestions that bypass `main` as the integration branch
 
 ## C++ review focus
 
@@ -186,11 +171,11 @@ the constitution before planning any non-trivial change:
 - [`specs/tech-stack.md`](specs/tech-stack.md) — technical boundaries and the explicit non-choices.
 - [`specs/roadmap.md`](specs/roadmap.md) — the remaining delivery order, with status.
 - [`specs/architecture.md`](specs/architecture.md) — ownership boundaries and runtime flow.
-- [`specs/README.md`](specs/README.md#merging-a-feature-branch) — the spec-driven loop and the GitFlow merge mechanics.
+- [`specs/README.md`](specs/README.md#merging-a-change-branch) — the spec-driven loop and the trunk-based merge mechanics.
 
 Work that carries ambiguity, risk, handoff cost, or multi-step implementation gets
 a feature packet: take the next incomplete phase from `specs/roadmap.md`, branch
-`feature/<name>` from `develop`, create `specs/YYYY-MM-DD-<feature-name>/`, and
+`feat/<name>` from `main`, create `specs/YYYY-MM-DD-<feature-name>/`, and
 fill [`specs/templates/`](specs/templates/) in order — `requirements.md`, then
 `plan.md`, then `validation.md`, with validation written before implementation.
 Interview the maintainer about scope, decisions, and context first; do not commit
