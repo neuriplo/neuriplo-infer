@@ -186,6 +186,7 @@ bash docker_run_inference_e2e_example.sh --preset yolo26s_tflite
 | `yolo26s_tflite` | `yolo26` | LiteRT | no |
 | `yolov8_executorch` | `yolov8` | ExecuTorch | no |
 | `edgecrafter_det` / `_seg` / `_pose` | `ecdet` / `ecseg` / `ecpose` | ONNX Runtime | no |
+| `h2detr_det` / `h2detr_seg` | `h2detr` / `h2detrseg` | ONNX Runtime | no |
 | `gemma4` | `gemma4` | llama.cpp | no (downloads the GGUF and its mmproj projector) |
 | `rtdetrv4` | `rtdetr` | TensorRT | yes |
 | `owlv2` | `owlv2` | ONNX Runtime | yes (also its `vocab.json` / `merges.txt`) |
@@ -211,6 +212,9 @@ bash docker_run_inference_e2e_example.sh --preset owlv2 --neuriplo-tasks-dir ../
 neuriplo XNNPACK patch, which is not included
 in the app dependency pins. Use ONNX Runtime or TensorRT for the pinned build;
 see [the conversion validation](KserveCompatibility.md#known-bad-conversion-edgecrafter-ecdet-rtdetrdeformable--tflite).
+The `h2detr_det` and `h2detr_seg` presets use `neuriplo-tasks` v0.11.0 or newer
+(H2-DETR routing was added in that release) and H2-DETR weights are licensed
+for non-commercial use only; see [H2-DETR](H2Detr.md).
 
 ### TensorFlow GPU and remote TPU (not yet validated)
 

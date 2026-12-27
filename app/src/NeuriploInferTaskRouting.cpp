@@ -18,6 +18,16 @@ bool contains(const std::string &value, const std::string &needle) {
 neuriplo_tasks::TaskType getTaskTypeForModel(const std::string &model_type) {
   std::string normalized = normalizeModelType(model_type);
 
+  // GTR semantic segmentation and oriented detection have no task/result
+  // contract in neuriplo-tasks yet; fail fast instead of misrouting to seg/det.
+  if (startsWith(normalized, "gtr") &&
+      (contains(normalized, "semseg") || contains(normalized, "semantic") ||
+       contains(normalized, "obb") || contains(normalized, "oriented"))) {
+    throw std::invalid_argument(
+        "GTR semantic segmentation and oriented object detection (--type='" +
+        model_type + "') are not supported");
+  }
+
   if (startsWith(normalized, "lightglue") ||
       startsWith(normalized, "superglue") ||
       startsWith(normalized, "matchanything") ||
@@ -39,6 +49,8 @@ neuriplo_tasks::TaskType getTaskTypeForModel(const std::string &model_type) {
       startsWith(normalized, "resnet") || contains(normalized, "tensorflow")) {
     return neuriplo_tasks::TaskType::Classification;
   }
+  // Instance segmentation: any name containing seg (YOLO-seg, EdgeCrafter
+  // ecseg*, and H2-DETR h2detr*seg*); matches TaskFactory's segmentation rules.
   if (contains(normalized, "seg") || normalized == "yoloseg") {
     return neuriplo_tasks::TaskType::InstanceSegmentation;
   }
@@ -62,7 +74,8 @@ neuriplo_tasks::TaskType getTaskTypeForModel(const std::string &model_type) {
   // DepthAnything3 rule: contains "depthanything3" or starts with "da3").
   if ((startsWith(normalized, "yolo") && contains(normalized, "depth")) ||
       contains(normalized, "depthanythingv2") ||
-      contains(normalized, "depthanything3") || startsWith(normalized, "da3")) {
+      contains(normalized, "depthanything3") || startsWith(normalized, "da3") ||
+      (startsWith(normalized, "gtr") && contains(normalized, "depth"))) {
     return neuriplo_tasks::TaskType::DepthEstimation;
   }
   if (normalized == "lgm" || normalized == "grm" ||

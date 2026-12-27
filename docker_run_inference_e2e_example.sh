@@ -15,6 +15,10 @@
 #       NOTE: the edgecrafter_* presets require a neuriplo-infer image built
 #       against a neuriplo-tasks ref that includes EdgeCrafter task support.
 #       Pinned releases before that point return "Unrecognized model type".
+#   - h2detr_det            Object detection (H2-DETR-N, ONNX Runtime)
+#   - h2detr_seg            Instance segmentation (H2-DETR-S-Seg, ONNX Runtime)
+#       NOTE: H2-DETR weights/code use a non-commercial license; these presets
+#       require a neuriplo-tasks ref with H2-DETR routing support.
 #   - raft                  Optical flow
 #   - vitpose               Pose estimation
 #   - rfdetr                Object detection (RF-DETR medium, ONNX Runtime)
@@ -101,6 +105,8 @@ yolo26s_tflite
 edgecrafter_det
 edgecrafter_seg
 edgecrafter_pose
+h2detr_det
+h2detr_seg
 raft
 vitpose
 rfdetr
@@ -460,6 +466,48 @@ print('Exported to', dest)
             "source \"${EDGECRAFTER_VENV}/bin/activate\" && pip install --upgrade pip && pip install -r \"${EDGECRAFTER_REPO_DIR}/${EC_TASK_DIR}/requirements.txt\" onnx onnxsim onnxscript && if [[ ! -f \"${WEIGHTS_DIR}/${MODEL_BASENAME}.pth\" ]]; then curl -L --fail --retry 3 -o \"${WEIGHTS_DIR}/${MODEL_BASENAME}.pth\" \"https://github.com/capsule2077/edgecrafter/releases/download/edgecrafterv1/${MODEL_BASENAME}.pth\"; fi && cd \"${EDGECRAFTER_REPO_DIR}/${EC_TASK_DIR}\" && python tools/deployment/export_onnx.py -c \"${EC_CONFIG}\" -r \"${WEIGHTS_DIR}/${MODEL_BASENAME}.pth\" --check --simplify"
         )
         ;;
+    h2detr_det|h2detr_seg)
+        if [[ "$BACKEND_SET" == false ]]; then
+            BACKEND="onnxruntime"
+        fi
+        # H2-DETR exports two inputs like EdgeCrafter: images [1,3,640,640] +
+        # orig_target_sizes int64 [1,2], with boxes scaled to the original size
+        # inside the graph. Keep --input_sizes to describe both inputs.
+        H2DETR_REPO_DIR="${ROOT_DIR}/3rdparty/repositories/pytorch/H2-DETR"
+        H2DETR_VENV="${ROOT_DIR}/environments/h2detr-export"
+        INPUT_SIZES="3,640,640;2"
+        EXTRA_REQUIREMENTS=()
+        case "$PRESET" in
+            h2detr_det)
+                MODEL_TYPE="h2detr"
+                MODEL_BASENAME="h2detr_n"
+                H2_CONFIG="configs/h2detr/h2detr_n.yml"
+                SOURCE_IN_CONTAINER="/app/data/dog.jpg"
+                HOST_SOURCE_PATH="${DATA_DIR}/dog.jpg"
+                LABELS_IN_CONTAINER="/labels/coco.names"
+                HOST_LABELS_PATH="${LABELS_DIR}/coco.names"
+                RUNTIME_EXTRA_ARGS=("--labels=${LABELS_IN_CONTAINER}" "--input_sizes=${INPUT_SIZES}" "--min_confidence=0.4")
+                ;;
+            h2detr_seg)
+                MODEL_TYPE="h2detrseg"
+                MODEL_BASENAME="h2detr_seg_s"
+                H2_CONFIG="configs/h2detr_seg/h2detr_seg_s.yml"
+                SOURCE_IN_CONTAINER="/app/data/dog.jpg"
+                HOST_SOURCE_PATH="${DATA_DIR}/dog.jpg"
+                LABELS_IN_CONTAINER="/labels/coco.names"
+                HOST_LABELS_PATH="${LABELS_DIR}/coco.names"
+                RUNTIME_EXTRA_ARGS=("--labels=${LABELS_IN_CONTAINER}" "--input_sizes=${INPUT_SIZES}" "--min_confidence=0.4" "--mask_threshold=0.0")
+                ;;
+        esac
+        # Self-contained export mirroring neuriplo-tasks/export/<task>/h2detr/README.md:
+        # clone H2-DETR, install requirements, download the checkpoint, run the
+        # upstream export_onnx.py. The ONNX is written next to the checkpoint.
+        EXPORT_COMMANDS=(
+            "if [[ ! -d \"${H2DETR_REPO_DIR}/.git\" ]]; then git clone --depth 1 https://github.com/Intellindust-AI-Lab/H2-DETR \"${H2DETR_REPO_DIR}\"; fi"
+            "${PYTHON_BIN} -m venv \"${H2DETR_VENV}\""
+            "source \"${H2DETR_VENV}/bin/activate\" && pip install --upgrade pip && pip install -r \"${H2DETR_REPO_DIR}/requirements.txt\" onnx onnxsim onnxscript && if [[ ! -f \"${WEIGHTS_DIR}/${MODEL_BASENAME}.pth\" ]]; then curl -L --fail --retry 3 -o \"${WEIGHTS_DIR}/${MODEL_BASENAME}.pth\" \"https://github.com/capsule2077/H2-DETR/releases/download/v1/${MODEL_BASENAME}.pth\"; fi && cd \"${H2DETR_REPO_DIR}\" && python tools/deployment/export_onnx.py -c \"${H2_CONFIG}\" -r \"${WEIGHTS_DIR}/${MODEL_BASENAME}.pth\" --check --simplify"
+        )
+        ;;
     raft)
         if [[ "$BACKEND_SET" == false ]]; then
             BACKEND="onnxruntime"
@@ -667,7 +715,7 @@ ensure_dir "$WEIGHTS_DIR"
 
 # These presets handle export without neuriplo-tasks tooling.
 case "$PRESET" in
-    gemma4|yolov8_executorch|yolo26s_tflite|edgecrafter_det|edgecrafter_seg|edgecrafter_pose)
+    gemma4|yolov8_executorch|yolo26s_tflite|edgecrafter_det|edgecrafter_seg|edgecrafter_pose|h2detr_det|h2detr_seg)
         ;;
     *)
         ensure_neuriplo_tasks

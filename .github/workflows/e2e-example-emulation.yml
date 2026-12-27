@@ -45,6 +45,8 @@ jobs:
           - edgecrafter_det
           - edgecrafter_seg
           - edgecrafter_pose
+          - h2detr_det
+          - h2detr_seg
           - raft
           - vitpose
           - rfdetr

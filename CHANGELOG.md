@@ -7,7 +7,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- Depth Anything 3 metric-depth CLI wiring: `--focal_length_px` maps to `TaskConfig::focal_length_px` for `da3metric-large` / `depth-anything-3-metric`, with validation, capability advertisement (`da3` and `da3-metric` models), documentation in `docs/DepthEstimation.md`, tests, and CPU ONNX Runtime `DA3METRIC-LARGE` evidence. CMake feature-detects the field so the current `neuriplo-tasks` v0.10.1 pin still builds and tests; on that pin the flag is rejected until a tasks release carrying focal plumbing is pinned.
+- GTR dense-prediction support: `gtr*` routes to object detection, `gtr*seg*`
+  to instance segmentation, `gtr*pose*` to 2D human pose, and `gtr*depth*` to
+  metric depth; `--capabilities` advertises `gtr`/`gtrseg`/`gtrpose`/`gtrdepth`
+  when the configured `neuriplo-tasks` checkout carries GTR routing
+  (feature-detected so older pins keep building). GTR semantic segmentation
+  and oriented detection fail fast as unsupported. Adds `docs/GTR.md`, routing
+  and capability tests, and CPU ONNX Runtime evidence for `gtr_s`, `gtrseg_s`,
+  `gtrpose_s`, and `gtrdepth_s` (MIT-licensed).
+- H2-DETR detection and instance-segmentation support: `h2detr*` routes to
+  object detection and `h2detr*seg*` to instance segmentation; `--capabilities`
+  advertises `h2detr` / `h2detrseg` when the configured `neuriplo-tasks`
+  checkout carries H2-DETR routing (feature-detected so older pins still build
+  without advertising unsupported types). Adds `h2detr_det` / `h2detr_seg`
+  e2e presets, `docs/H2Detr.md`, routing/capability tests, and CPU ONNX
+  Runtime evidence for `h2detr_n` and `h2detr_seg_s`. H2-DETR code and weights
+  are non-commercial.
+- Depth Anything 3 metric-depth CLI wiring: `--focal_length_px` maps to `TaskConfig::focal_length_px` for `da3metric-large` / `depth-anything-3-metric`, with validation, capability advertisement (`da3` and `da3-metric` models), documentation in `docs/DepthEstimation.md`, tests, and CPU ONNX Runtime `DA3METRIC-LARGE` evidence. CMake feature-detects the field so older `neuriplo-tasks` pins still build and test; on those pins the flag is rejected.
+- Pin `neuriplo-tasks` to v0.11.0, which carries DA3 metric focal plumbing,
+  H2-DETR routing, and GTR routing, and sync
+  `docs/generated/supported-model-types.md` to the v0.11.0 README.
 
 ## [0.13.3] - 2026-12-26
 

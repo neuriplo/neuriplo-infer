@@ -94,8 +94,8 @@ Toolkit. Details per backend: [docs/Deployment.md § Platform support](docs/Depl
 ## Supported Models
 
 Pass the model family with `--type` — for example `yolo`, `rtdetr`, `yoloseg`,
-`owlv2`, `raft`, `vitpose`, `depth_anything_v2`, `gaze`, `urbanomni`, or
-`gemma4`. The complete list,
+`h2detr`, `h2detrseg`, `gtr`, `gtrseg`, `gtrpose`, `gtrdepth`, `owlv2`, `raft`,
+`vitpose`, `depth_anything_v2`, `gaze`, `urbanomni`, or `gemma4`. The complete list,
 with aliases and input contracts, is in
 [docs/generated/supported-model-types.md](docs/generated/supported-model-types.md).
 To produce model files, see [docs/ExportInstructions.md](docs/ExportInstructions.md)
@@ -120,6 +120,8 @@ and the [neuriplo-tasks export tools](https://github.com/neuriplo/neuriplo-tasks
 | [MCP adapter](docs/McpAdapter.md) | Stdio MCP tooling for agent hosts |
 | [Slurm backend coverage](docs/SlurmBackendCoverage.md) | Cluster-based backend validation |
 | [Detector architectures](docs/DetectorArchitectures.md) | Object-detection model families |
+| [H2-DETR](docs/H2Detr.md) | H2-DETR detection/segmentation types, contract, and license |
+| [GTR](docs/GTR.md) | GTR detection, segmentation, pose, and metric-depth types/contracts |
 | [Dependency management](docs/DependencyManagement.md), [Versioning](docs/Versioning.md) | Dependency ownership, releases |
 
 ## Known Limitations
