@@ -26,31 +26,17 @@ The TaskFactory supports the following model type strings. Matching normalizes s
 - `"rfdetr"` - RF-DETR
 - `"ecdet"` - EdgeCrafter detection (any string starting with `ecdet`)
 - `"edgecrafter"`, `"edgecrafter-det"` - EdgeCrafter detection unless the normalized string contains `seg` or `pose`
-- `"h2detr"` - H2-DETR detection (any string starting with `h2detr` unless it contains `seg`; covers `h2detr_n`/`s`/`m`/`l`/`x` and VisDrone checkpoints)
-- `"gtr"` - GTR detection (any string starting with `gtr` without `seg`/`pose`/`depth`/`obb`/`semseg`; covers `gtr_s`/`m`/`l`/`x` and Objects365 checkpoints)
 
 For EdgeCrafter detection export details, see [export/detection/edgecrafter/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/detection/edgecrafter/README.md).
 
-For H2-DETR detection export details, see [export/detection/h2detr/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/detection/h2detr/README.md).
-
-For GTR detection export details, see [export/detection/gtr/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/detection/gtr/README.md).
-
-GTR semantic segmentation (`gtrsemseg*`) and oriented object detection (`gtrobb*`) are not supported yet: the library has no semantic-segmentation or oriented-box task/result contract.
-
 **Instance Segmentation:**
 - `"ecseg"` - EdgeCrafter segmentation (any string starting with `ecseg` or `edgecrafter` and containing `seg`)
-- `"h2detrseg"` - H2-DETR segmentation (any string starting with `h2detr` and containing `seg`, e.g. `h2detr_seg_s`)
-- `"gtrseg"` - GTR instance segmentation (any string starting with `gtr` and containing `seg`, excluding `semseg`/`semantic`, e.g. `gtr_seg_s`)
 - `"yoloseg"`, `"yolo-seg"`, `"yolov8-seg"` - YOLOv5/YOLOv8/YOLO11-style segmentation
 - `"yolov10seg"` - YOLOv10
 - `"yolo26seg"` - YOLO26
 - `"rfdetrseg"` - RF-DETR
 
 For EdgeCrafter segmentation export details, see [export/segmentation/edgecrafter/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/segmentation/edgecrafter/README.md).
-
-For H2-DETR segmentation export details, see [export/segmentation/h2detr/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/segmentation/h2detr/README.md).
-
-For GTR segmentation export details, see [export/segmentation/gtr/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/segmentation/gtr/README.md).
 
 Instance-segmentation tasks return masks by default. Set `TaskConfig::segmentation_output` to `SegmentationOutput::Polygon` to return full-image exterior rings and holes instead; see [instance-segmentation output representations](https://github.com/neuriplo/neuriplo-tasks/blob/main/docs/segmentation_outputs.md).
 
@@ -100,11 +86,8 @@ For export and verification details, see [export/keypoint_matching/README.md](ht
 - `"rfdetrpose"`, `"rfdetr-pose"`, `"rfdetrkeypoint"`, `"rfdetr-keypoint"`, `"rfdetrkpt"`, `"rfdetr-kpt"` - RF-DETR keypoint pose (single-stage, returns bbox + 17 COCO keypoints with visibility and per-keypoint covariance)
 - `"vitpose"` - ViTPose (top-down, heatmap-based)
 - `"ecpose"` - EdgeCrafter pose estimation (any string starting with `ecpose`, or `edgecrafter` and containing `pose`)
-- `"gtrpose"` - GTR 2D human pose estimation (any string starting with `gtr` and containing `pose`, e.g. `gtr_pose_s`)
 
 For EdgeCrafter pose-estimation export details, see [export/human_pose_estimation_2d/edgecrafter/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/human_pose_estimation_2d/edgecrafter/README.md).
-
-For GTR pose-estimation export details, see [export/human_pose_estimation_2d/gtr/README.md](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/human_pose_estimation_2d/gtr/README.md).
 
 RF-DETR keypoint models output per-keypoint visibility and 2×2 pixel covariance (decoded from Cholesky L via the ONNX `log_l11`, `l21`, `log_l22` channels). Keypoints are filtered by an uncertainty-weighted score fusion that discounts high-covariance predictions.
 
@@ -128,16 +111,12 @@ For export details, see [export/gaze_estimation/eth_xgaze/README.md](https://git
 
 **Depth Estimation:**
 - `"depth_anything_v2"`, `"depth-anything-v2"` - Depth Anything V2
-- `"depth_anything_3"`, `"depth-anything-3"`, `"da3"`, `"da3-small"`, `"da3mono-large"` - Depth Anything 3 relative-depth models; any type containing `depthanything3` or starting with `da3` routes here
-- `"da3metric-large"`, `"depth-anything-3-metric"` - Depth Anything 3 metric-depth models; requires `TaskConfig::focal_length_px > 0`, otherwise construction throws (nested variants remain rejected)
+- `"depth_anything_3"`, `"depth-anything-3"`, `"da3"`, `"da3-small"`, `"da3mono-large"` - Depth Anything 3 relative-depth models; any type containing `depthanything3` or starting with `da3` routes here (metric/nested variants are rejected: they need focal-length scaling)
 - `"yolo*depth*"` - YOLO depth (any type starting with `yolo` and containing `depth`, e.g. `yolo26depth`)
-- `"gtrdepth"` - GTR metric depth (any string starting with `gtr` and containing `depth`, e.g. `gtr_depth_s`)
 
-Depth Anything 3 expects RGB NCHW float input `[B,3,H,W]` (default 504x504, multiples of 14) normalized to `[0,1]` with ImageNet mean/std. Its exported output is a depth map `[B,H,W]` (an optional second `conf` map is currently ignored); postprocessing resizes the map to the original frame. Relative variants return the raw map; metric variants (`da3metric-*` / `*depthanything3*metric*`) output canonical metric depth and scale it to meters as `depth = focal_length_px * net_output / 300`, where `TaskConfig::focal_length_px` is the focal length in pixels at the model input resolution (average of `fx` and `fy` after resizing camera intrinsics to the model input). For metric results `depth`, `min_depth`, and `max_depth` are in meters; `normalized_depth` remains min/max scaled `[0,1]`. See the [Depth Anything 3 export guide](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/depth_estimation/depth_anything_3/README.md).
+Depth Anything 3 expects RGB NCHW float input `[B,3,H,W]` (default 504x504, multiples of 14) normalized to `[0,1]` with ImageNet mean/std. Its exported output is a relative depth map `[B,H,W]` (an optional second `conf` map is currently ignored); postprocessing resizes the map to the original frame. See the [Depth Anything 3 export guide](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/depth_estimation/depth_anything_3/README.md).
 
 YOLO26 depth expects RGB NCHW float input normalized to `[0,1]` with YOLO letterboxing. Its exported output is an unbounded metric-depth map shaped `[B,1,H,W]`; postprocessing removes letterbox padding and resizes the map to the original frame. See the [YOLO depth export guide](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/depth_estimation/yolo_depth/README.md).
-
-GTR depth expects a single `images` input `[B,3,640,640]` float32 with direct resize, BGR→RGB, `[0,1]` scaling and ImageNet mean/std normalization. Its exported `pred_depth` tensor `[B,H,W]` is already metric depth in meters (no focal scaling); postprocessing resizes it to the original frame and returns meters in `depth`/`min_depth`/`max_depth` plus the normalized `[0,1]` visualization map. See the [GTR depth export guide](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/depth_estimation/gtr/README.md).
 
 **Open-Vocabulary Detection:**
 - `"owlv2"` - OWLv2 open-vocabulary detection
