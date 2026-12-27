@@ -24,9 +24,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Runtime evidence for `h2detr_n` and `h2detr_seg_s`. H2-DETR code and weights
   are non-commercial.
 - Depth Anything 3 metric-depth CLI wiring: `--focal_length_px` maps to `TaskConfig::focal_length_px` for `da3metric-large` / `depth-anything-3-metric`, with validation, capability advertisement (`da3` and `da3-metric` models), documentation in `docs/DepthEstimation.md`, tests, and CPU ONNX Runtime `DA3METRIC-LARGE` evidence. CMake feature-detects the field so older `neuriplo-tasks` pins still build and test; on those pins the flag is rejected.
-- Pin `neuriplo-tasks` to v0.11.0, which carries DA3 metric focal plumbing,
-  H2-DETR routing, and GTR routing, and sync
-  `docs/generated/supported-model-types.md` to the v0.11.0 README.
 
 ## [0.13.3] - 2026-12-26
 
