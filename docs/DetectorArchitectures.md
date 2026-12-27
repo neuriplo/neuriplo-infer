@@ -28,6 +28,8 @@
   * [D-FINE](#d-fine)
   * [DEIM](#deim)
   * [RF-DETR](#rf-detr)
+  * [H2-DETR](#h2-detr)
+  * [GTR](#gtr)
 * [Architecture Comparison Summary](#architecture-comparison-summary)
 * [Deployment Notes](#deployment-notes)
 * [References](#references)
@@ -217,6 +219,26 @@ DEIM and DEIMv2 share the D-FINE / RT-DETR application wiring. Their names do
 not select segmentation or tracking tasks. Follow the upstream detection
 export guide for the model's required inputs.
 
+### H2-DETR
+
+Hierarchical Hybrid ViT DETR built on EdgeCrafter. `neuriplo-tasks` supports
+its detection and instance-segmentation exports through the same two-input
+(`images`, `orig_target_sizes`), ImageNet-normalized contract as EdgeCrafter:
+select `--type=h2detr` (or a size alias such as `h2detr_n` / `h2detr_s`) for
+detection and `--type=h2detrseg` (or `h2detr_seg_s`) for segmentation. H2-DETR
+is not a pose family. See [H2Detr.md](H2Detr.md) for the export/run flow,
+availability gating, and non-commercial license note.
+
+### GTR
+
+Gated Token Recurrence: a softmax-free linear-attention dense-prediction family
+(MIT). `neuriplo-tasks` supports its detection (`--type=gtr`), instance
+segmentation (`gtrseg`), 2D human pose (`gtrpose`), and monocular metric depth
+(`gtrdepth`) exports; semantic segmentation (`gtr_semseg*`) and oriented
+detection (`gtrobb*`) are rejected because no task/result contract exists yet.
+See [GTR.md](GTR.md) for the ONNX contracts, export/run flow, availability
+gating, and verified gate.
+
 ### RF-DETR
 
 A NAS‑optimized DETR variant exploring the accuracy–latency frontier using weight sharing.
@@ -254,6 +276,8 @@ A NAS‑optimized DETR variant exploring the accuracy–latency frontier using w
 | D-FINE     | DETR refinement          | N/A     | No               | T–L      | Precision tasks     | Very Low → High      |
 | DEIM       | DETR training framework   | N/A     | No               | S–L      | Cluttered scenes    | Low → High           |
 | RF-DETR    | NAS DETR                  | N/A     | No               | Nano–2XL | Edge → Server       | Very Low → High      |
+| H2-DETR    | Hierarchical hybrid ViT   | N/A     | No               | N–X      | Edge GPU → Server   | Low → High           |
+| GTR        | Linear-attention hybrid   | N/A     | No               | S–X      | Edge GPU → Server   | Low → High           |
 
 ---
 
@@ -297,3 +321,7 @@ A NAS‑optimized DETR variant exploring the accuracy–latency frontier using w
 - RF-DETR (2025): https://arxiv.org/abs/2511.09554  
 - RF-DETR (repo): https://github.com/roboflow/rf-detr  
 - RF-DETR (project page): https://rfdetr.roboflow.com/
+- H2-DETR (2026): https://arxiv.org/abs/2612.14489
+- H2-DETR (repo): https://github.com/Intellindust-AI-Lab/H2-DETR
+- GTR (2026): https://arxiv.org/abs/2609.26590
+- GTR (repo): https://github.com/Intellindust-AI-Lab/GTR

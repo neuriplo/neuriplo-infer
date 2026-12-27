@@ -125,6 +125,45 @@ grep -F -- "--weights=/weights/ecpose_s.onnx" "${OUTPUT_FILE}"
 grep -F -- "--source=/app/data/person.jpg" "${OUTPUT_FILE}"
 grep -F -- "--input_sizes=3\\,640\\,640\\;2" "${OUTPUT_FILE}"
 
+# ── h2detr_det dry-run ────────────────────────────────────────────────────────
+OUTPUT_FILE="${TMP_DIR}/h2detr_det_dry_run.txt"
+
+bash "${SCRIPT_PATH}" \
+    --preset h2detr_det \
+    --weights-dir "${TMP_DIR}/weights" \
+    --data-dir "${TMP_DIR}/data" \
+    --labels-dir "${TMP_DIR}/labels" \
+    --docker-image neuriplo-infer:onnxruntime \
+    --dry-run > "${OUTPUT_FILE}"
+
+grep -F -- "Intellindust-AI-Lab/H2-DETR" "${OUTPUT_FILE}"
+grep -F -- "tools/deployment/export_onnx.py" "${OUTPUT_FILE}"
+grep -F -- "configs/h2detr/h2detr_n.yml" "${OUTPUT_FILE}"
+grep -F -- "--type=h2detr" "${OUTPUT_FILE}"
+grep -F -- "--weights=/weights/h2detr_n.onnx" "${OUTPUT_FILE}"
+grep -F -- "--input_sizes=3\\,640\\,640\\;2" "${OUTPUT_FILE}"
+grep -F -- "--min_confidence=0.4" "${OUTPUT_FILE}"
+grep -F -- "neuriplo-infer:onnxruntime" "${OUTPUT_FILE}"
+
+# ── h2detr_seg dry-run ────────────────────────────────────────────────────────
+OUTPUT_FILE="${TMP_DIR}/h2detr_seg_dry_run.txt"
+
+bash "${SCRIPT_PATH}" \
+    --preset h2detr_seg \
+    --weights-dir "${TMP_DIR}/weights" \
+    --data-dir "${TMP_DIR}/data" \
+    --labels-dir "${TMP_DIR}/labels" \
+    --docker-image neuriplo-infer:onnxruntime \
+    --dry-run > "${OUTPUT_FILE}"
+
+grep -F -- "Intellindust-AI-Lab/H2-DETR" "${OUTPUT_FILE}"
+grep -F -- "tools/deployment/export_onnx.py" "${OUTPUT_FILE}"
+grep -F -- "configs/h2detr_seg/h2detr_seg_s.yml" "${OUTPUT_FILE}"
+grep -F -- "--type=h2detrseg" "${OUTPUT_FILE}"
+grep -F -- "--weights=/weights/h2detr_seg_s.onnx" "${OUTPUT_FILE}"
+grep -F -- "--mask_threshold=0.0" "${OUTPUT_FILE}"
+grep -F -- "--input_sizes=3\\,640\\,640\\;2" "${OUTPUT_FILE}"
+
 # ── gemma4 dry-run ────────────────────────────────────────────────────────────
 OUTPUT_FILE="${TMP_DIR}/gemma4_dry_run.txt"
 

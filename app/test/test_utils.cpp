@@ -100,6 +100,43 @@ TEST(TaskRouting, MirrorsNeuriploTasksContractAliases) {
             neuriplo_tasks::TaskType::Detection);
   EXPECT_EQ(getTaskTypeForModel("edgecrafter-seg"),
             neuriplo_tasks::TaskType::InstanceSegmentation);
+  for (const auto *name :
+       {"h2detr", "h2detr_n", "h2detr_s", "h2detr_m", "h2detr_l", "h2detr_x",
+        "H2-DETR-S", "h2detr_visdrone_s"}) {
+    EXPECT_EQ(getTaskTypeForModel(name), neuriplo_tasks::TaskType::Detection)
+        << name;
+  }
+  for (const auto *name : {"h2detrseg", "h2detr_seg_s", "h2detr-seg-m",
+                           "H2-DETR-SEG-L", "h2detr_seg_x"}) {
+    EXPECT_EQ(getTaskTypeForModel(name),
+              neuriplo_tasks::TaskType::InstanceSegmentation)
+        << name;
+  }
+  for (const auto *name : {"gtr", "gtr_s", "gtr_m", "gtr_s_obj365", "GTR-S"}) {
+    EXPECT_EQ(getTaskTypeForModel(name), neuriplo_tasks::TaskType::Detection)
+        << name;
+  }
+  for (const auto *name :
+       {"gtrseg", "gtr_seg_s", "gtrseg_s_coco", "GTR-SEG-M"}) {
+    EXPECT_EQ(getTaskTypeForModel(name),
+              neuriplo_tasks::TaskType::InstanceSegmentation)
+        << name;
+  }
+  for (const auto *name :
+       {"gtrpose", "gtr_pose_s", "gtrpose_s_coco", "GTR-POSE-X"}) {
+    EXPECT_EQ(getTaskTypeForModel(name),
+              neuriplo_tasks::TaskType::HumanPoseEstimation2D)
+        << name;
+  }
+  for (const auto *name : {"gtrdepth", "gtr_depth_s", "gtrdepth_s"}) {
+    EXPECT_EQ(getTaskTypeForModel(name),
+              neuriplo_tasks::TaskType::DepthEstimation)
+        << name;
+  }
+  for (const auto *name : {"gtr_semseg_s", "gtrsemseg", "gtrobb_s", "gtr_obb_s",
+                           "gtr_oriented_det"}) {
+    EXPECT_THROW(getTaskTypeForModel(name), std::invalid_argument) << name;
+  }
   EXPECT_EQ(getTaskTypeForModel("ecpose-small"),
             neuriplo_tasks::TaskType::HumanPoseEstimation2D);
   EXPECT_EQ(getTaskTypeForModel("resnet50"),

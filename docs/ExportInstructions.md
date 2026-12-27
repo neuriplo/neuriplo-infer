@@ -16,6 +16,12 @@ Task-specific guides (use the export index for additional model-specific recipes
 * [Open-Vocabulary Detection](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/open_vocab_detection/OWLv2.md)
 * [Video Classification](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/video_classification/VideoClassification.md)
 * [Gaussian Splatting export tools](https://github.com/neuriplo/neuriplo-tasks/tree/master/export/gaussian_splatting)
+* [H2-DETR Detection](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/detection/h2detr/README.md)
+* [H2-DETR Segmentation](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/segmentation/h2detr/README.md)
+* [GTR Detection](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/detection/gtr/README.md)
+* [GTR Instance Segmentation](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/segmentation/gtr/README.md)
+* [GTR 2D Human Pose Estimation](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/human_pose_estimation_2d/gtr/README.md)
+* [GTR Metric Depth](https://github.com/neuriplo/neuriplo-tasks/blob/main/export/depth_estimation/gtr/README.md)
 * [Image Understanding (VLM)](https://github.com/neuriplo/neuriplo-tasks/blob/master/export/image_understanding/ImageUnderstanding.md) — download the model and vision projector GGUF files for the llama.cpp backend; no ONNX export is needed.
 
 For local export-plus-inference examples, use

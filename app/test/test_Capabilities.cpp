@@ -153,6 +153,46 @@ TEST(CapabilitiesContract, AdvertisesRoutedAliasesAndFamilies) {
   EXPECT_TRUE(containsString(matchanything.at("patterns"), "matchanything*"));
 }
 
+TEST(CapabilitiesContract, AdvertisesH2DetrModelsWhenTasksSupportsThem) {
+  const json tasks = buildCapabilities().at("tasks");
+  const json &detection = findById(tasks, "object_detection");
+  const json &segmentation = findById(tasks, "instance_segmentation");
+#ifdef NEURIPLO_TASKS_HAS_H2DETR
+  const json &det = findById(detection.at("models"), "h2detr");
+  EXPECT_TRUE(containsString(det.at("patterns"), "h2detr*"));
+  const json &seg = findById(segmentation.at("models"), "h2detrseg");
+  EXPECT_TRUE(containsString(seg.at("patterns"), "h2detr*seg*"));
+#else
+  EXPECT_THROW(findById(detection.at("models"), "h2detr"), std::runtime_error);
+  EXPECT_THROW(findById(segmentation.at("models"), "h2detrseg"),
+               std::runtime_error);
+#endif
+}
+
+TEST(CapabilitiesContract, AdvertisesGtrModelsWhenTasksSupportsThem) {
+  const json tasks = buildCapabilities().at("tasks");
+  const json &detection = findById(tasks, "object_detection");
+  const json &segmentation = findById(tasks, "instance_segmentation");
+  const json &pose = findById(tasks, "pose_estimation");
+  const json &depth = findById(tasks, "depth_estimation");
+#ifdef NEURIPLO_TASKS_HAS_GTR
+  const json &det = findById(detection.at("models"), "gtr");
+  EXPECT_TRUE(containsString(det.at("patterns"), "gtr*"));
+  const json &seg = findById(segmentation.at("models"), "gtrseg");
+  EXPECT_TRUE(containsString(seg.at("patterns"), "gtr*seg*"));
+  const json &gtr_pose = findById(pose.at("models"), "gtrpose");
+  EXPECT_TRUE(containsString(gtr_pose.at("patterns"), "gtr*pose*"));
+  const json &gtr_depth = findById(depth.at("models"), "gtrdepth");
+  EXPECT_TRUE(containsString(gtr_depth.at("patterns"), "gtr*depth*"));
+#else
+  EXPECT_THROW(findById(detection.at("models"), "gtr"), std::runtime_error);
+  EXPECT_THROW(findById(segmentation.at("models"), "gtrseg"),
+               std::runtime_error);
+  EXPECT_THROW(findById(pose.at("models"), "gtrpose"), std::runtime_error);
+  EXPECT_THROW(findById(depth.at("models"), "gtrdepth"), std::runtime_error);
+#endif
+}
+
 TEST(CapabilitiesContract, AdvertisesDepthAnything3Models) {
   const json capabilities = buildCapabilities();
   const json &depth = findById(capabilities.at("tasks"), "depth_estimation");

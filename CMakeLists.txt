@@ -275,6 +275,35 @@ if(NEURIPLO_TASKS_HAS_DA3_METRIC)
 endif()
 unset(_NEURIPLO_TASKS_TASK_CONFIG)
 
+# Feature-detect H2-DETR routing added after v0.10.1
+# (neuriplo_tasks::TaskFactory h2detr / h2detr*seg* rules). Capabilities gate
+# on NEURIPLO_TASKS_HAS_H2DETR so pinned release tags without H2-DETR keep
+# building and do not advertise a model type TaskFactory cannot construct.
+set(NEURIPLO_TASKS_HAS_H2DETR FALSE)
+file(READ "${neuriplo-tasks_SOURCE_DIR}/src/core/task_factory.cpp"
+     _NEURIPLO_TASKS_TASK_FACTORY)
+if(_NEURIPLO_TASKS_TASK_FACTORY MATCHES "h2detr")
+    set(NEURIPLO_TASKS_HAS_H2DETR TRUE)
+endif()
+message(STATUS "neuriplo-tasks H2-DETR routing: ${NEURIPLO_TASKS_HAS_H2DETR}")
+if(NEURIPLO_TASKS_HAS_H2DETR)
+    add_compile_definitions(NEURIPLO_TASKS_HAS_H2DETR=1)
+endif()
+
+# Feature-detect GTR routing added after v0.10.1 (TaskFactory gtr* detection,
+# gtr*seg*/gtr*pose*/gtr*depth* rules). Capabilities gate on
+# NEURIPLO_TASKS_HAS_GTR so pinned release tags without GTR keep building and
+# do not advertise model types TaskFactory cannot construct.
+set(NEURIPLO_TASKS_HAS_GTR FALSE)
+if(_NEURIPLO_TASKS_TASK_FACTORY MATCHES "gtr")
+    set(NEURIPLO_TASKS_HAS_GTR TRUE)
+endif()
+message(STATUS "neuriplo-tasks GTR routing: ${NEURIPLO_TASKS_HAS_GTR}")
+if(NEURIPLO_TASKS_HAS_GTR)
+    add_compile_definitions(NEURIPLO_TASKS_HAS_GTR=1)
+endif()
+unset(_NEURIPLO_TASKS_TASK_FACTORY)
+
 # VideoCapture is deliberately not given OpenCV here. Up to v0.3.0 it expected
 # its consumer to supply OpenCV, because cv::Mat was in its public frame API.
 # Since v0.4.0 the frame API is videocapture::Frame and OpenCV is an internal

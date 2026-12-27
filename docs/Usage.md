@@ -75,7 +75,7 @@ neuriplo-infer --capabilities
 | `--mmproj=<path>` | — | Image understanding / VLM: multimodal projector GGUF (llama.cpp). |
 | `--output_format`, `--sample_stride`, `--max_frames` | — | Reserved: not implemented by the image understanding task in this release, and rejected when set. Image understanding takes one still image (or no `--source` for a text-only prompt). |
 | `--num_frames`, `--nf=<n>` | `0` | Frames per clip for video classification; `0` uses the model default (16 for VideoMAE). |
-| `--focal_length_px=<px>` | `0` (unset) | Depth Anything 3 metric depth (`da3metric-*`): positive focal length in pixels at the model input resolution (average of `fx`/`fy` after resizing camera intrinsics to the model input). Required for metric models; ignored by other tasks. Requires a `neuriplo-tasks` revision containing `TaskConfig::focal_length_px`; builds against the v0.10.1 pin reject a positive value. See [DepthEstimation.md](DepthEstimation.md). |
+| `--focal_length_px=<px>` | `0` (unset) | Depth Anything 3 metric depth (`da3metric-*`): positive focal length in pixels at the model input resolution (average of `fx`/`fy` after resizing camera intrinsics to the model input). Required for metric models; ignored by other tasks. Requires a `neuriplo-tasks` revision containing `TaskConfig::focal_length_px` (included in v0.11.0); builds against older pins reject a positive value. See [DepthEstimation.md](DepthEstimation.md). |
 
 ### Output and measurement
 
@@ -112,6 +112,26 @@ defaults and examples in
 ./neuriplo-infer --type=rtdetr --weights=models/rtdetr-l.onnx \
   --source=video.mp4 --labels=labels/coco.names --input_sizes='3,640,640;2' \
   --min_confidence=0.4 --no_display --timings_csv=data/output/timings.csv
+
+# H2-DETR detection / segmentation (see docs/H2Detr.md for export and license)
+./neuriplo-infer --type=h2detr --weights=models/h2detr_n.onnx \
+  --source=data/dog.jpg --labels=labels/coco.names \
+  --input_sizes='3,640,640;2' --min_confidence=0.4
+./neuriplo-infer --type=h2detrseg --weights=models/h2detr_seg_s.onnx \
+  --source=data/dog.jpg --labels=labels/coco.names \
+  --input_sizes='3,640,640;2' --min_confidence=0.4 --mask_threshold=0.0
+
+# GTR detection / segmentation / pose / metric depth (see docs/GTR.md)
+./neuriplo-infer --type=gtr --weights=models/gtr_s.onnx \
+  --source=data/dog.jpg --labels=labels/coco.names \
+  --input_sizes='3,640,640;2' --min_confidence=0.4
+./neuriplo-infer --type=gtrseg --weights=models/gtrseg_s.onnx \
+  --source=data/dog.jpg --labels=labels/coco.names \
+  --input_sizes='3,640,640;2' --min_confidence=0.4 --mask_threshold=0.0
+./neuriplo-infer --type=gtrpose --weights=models/gtrpose_s.onnx \
+  --source=data/person.jpg --input_sizes='3,640,640;2' --min_confidence=0.25
+./neuriplo-infer --type=gtrdepth --weights=models/gtrdepth_s.onnx \
+  --source=data/dog.jpg
 
 # Classification
 ./neuriplo-infer --type=torchvision-classifier --weights=models/resnet50.onnx \
