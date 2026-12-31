@@ -79,6 +79,13 @@ and the default FFmpeg capture backend needs no OpenCV at all. Video output uses
 time. Other backends, CMake options, and video backends:
 [docs/Deployment.md](docs/Deployment.md).
 
+## Python Package
+
+The initial Python package targets Linux CPU inference and supports single-image
+classification and detection. It is built from the same C++ pipeline as the CLI.
+See [python/README.md](python/README.md) for the `Runner` API and wheel build
+instructions. This first wheel does not provide per-backend pip extras.
+
 ## Platform Support
 
 | Platform | Status |

@@ -6,6 +6,8 @@ live in [`tech-stack.md`](tech-stack.md); this file describes what is already he
 
 This repo is the application layer in the `vision-stack` cluster. It owns CLI parsing,
 app configuration, runtime wiring, visualization, and end-to-end execution flow.
+Its optional Python package lives in this repository and binds the same C++
+pipeline. The first Python API supports single-image classification and detection.
 
 ## Canonical Sources
 
@@ -51,6 +53,11 @@ The app runtime is split by responsibility:
 - `NeuriploInfer`: sets up logging, builds an `InferencePipeline`, and selects a CLI command.
 - `InferencePipelineBuilder`: wires labels, backend engine, model metadata, `neuriplo-tasks` task config, task instance, and result renderer.
 - `CLICommands`: owns executable workflows such as normal inference, warmup, benchmarking, image-understanding dispatch, and metadata export.
+- `inferFrame`: shared single-frame preprocess/infer/postprocess path called by
+  CLI commands and the Python `Runner` binding.
+- `python/neuriplo_infer.Runner`: builds an `InferencePipeline` with an available
+  local CPU backend, loads a still image, and returns classification or detection
+  results as JSON-compatible dictionaries.
 - `ResultRenderer`: renders `neuriplo-tasks::Result` variants for each routed `TaskType`.
 - `TaskRouting`: maps app model-type strings to `neuriplo_tasks::TaskType` and must stay aligned with `neuriplo_tasks::TaskFactory`.
 

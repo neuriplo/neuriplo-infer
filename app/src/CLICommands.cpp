@@ -57,7 +57,7 @@ namespace {
 // cv::imread path: frames whose orientation lives in EXIF rather than pixels
 // now render unrotated, matching what the encoded-image server path always
 // saw.
-Image loadBgrImage(const std::string &path) {
+Image loadBgrImageImpl(const std::string &path) {
   Image rgb = neuriplo_tasks::vision::loadImage(path, 3);
   if (rgb.empty() || rgb.channels() != 3 ||
       rgb.pixelType() != PixelType::UInt8) {
@@ -262,8 +262,8 @@ extractInputDims(const std::vector<int64_t> &shape) {
 // tensor, which is the whole point: a 640x640x3 FP32 tensor is ~4.9 MB, a JPEG
 // of the same frame is a few dozen KB.
 std::vector<neuriplo_tasks::Result>
-inferFrame(InferencePipeline &pipeline, const Image &frame,
-           const std::vector<uint8_t> *encoded_source) {
+inferFrameImpl(InferencePipeline &pipeline, const Image &frame,
+               const std::vector<uint8_t> *encoded_source) {
   using neuriplo_infer::RunStage;
   using neuriplo_infer::StageTimer;
 
@@ -1062,6 +1062,14 @@ void printLayerList(const char *label, const std::vector<LayerInfo> &layers) {
 }
 
 } // namespace
+
+std::vector<neuriplo_tasks::Result>
+inferFrame(InferencePipeline &pipeline, const Image &frame,
+           const std::vector<uint8_t> *encoded_source) {
+  return inferFrameImpl(pipeline, frame, encoded_source);
+}
+
+Image loadBgrImage(const std::string &path) { return loadBgrImageImpl(path); }
 
 WarmupCommand::WarmupCommand(Image image)
     : WarmupCommand(std::move(image), {}) {}

@@ -51,3 +51,12 @@ class ExportMetadataCommand : public CLICommand {
 public:
   int execute(InferencePipeline &pipeline) override;
 };
+
+// Shared single-frame inference path used by the CLI and Python binding.
+std::vector<neuriplo_tasks::Result>
+inferFrame(InferencePipeline &pipeline,
+           const neuriplo_tasks::vision::Image &frame,
+           const std::vector<uint8_t> *encoded_source = nullptr);
+
+// Loads a still image in the app's packed BGR UInt8 representation.
+neuriplo_tasks::vision::Image loadBgrImage(const std::string &path);

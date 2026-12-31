@@ -44,6 +44,11 @@ if(WERROR)
 endif()
 
 option(ENABLE_APP_TESTS "Enable unit testing for app module" OFF)
+option(NEURIPLO_INFER_BUILD_PYTHON "Build the Python extension module" OFF)
+if(NEURIPLO_INFER_BUILD_PYTHON)
+    # pybind links the application together with static task and image libs.
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif()
 if(ENABLE_APP_TESTS)
     enable_testing()
 endif()
@@ -99,6 +104,8 @@ option(NEURIPLO_INFER_WITH_VIDEOWRITER
 option(NEURIPLO_INFER_ENABLE_KSERVE "Build KServe remote-runtime client" ON)
 option(NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS
        "Build local inference backends (fetches/builds neuriplo)" ON)
+option(NEURIPLO_INFER_USE_SIBLING_CHECKOUTS
+       "Use adjacent sibling repositories for local development" ON)
 if(NOT NEURIPLO_INFER_ENABLE_KSERVE AND NOT NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS)
     message(FATAL_ERROR
         "At least one of NEURIPLO_INFER_ENABLE_KSERVE / "
@@ -150,20 +157,22 @@ set(BUILD_INFERENCE_ENGINE_TESTS OFF CACHE BOOL "" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
 # Prefer a sibling checkout during local cross-repo development.
-set(_NEURIPLO_TASKS_SIBLING "")
-foreach(_candidate IN ITEMS
-    "${CMAKE_CURRENT_SOURCE_DIR}/../neuriplo-tasks")
-    if(EXISTS "${_candidate}/CMakeLists.txt")
-        set(_NEURIPLO_TASKS_SIBLING "${_candidate}")
-        break()
+if(NEURIPLO_INFER_USE_SIBLING_CHECKOUTS)
+    set(_NEURIPLO_TASKS_SIBLING "")
+    foreach(_candidate IN ITEMS
+        "${CMAKE_CURRENT_SOURCE_DIR}/../neuriplo-tasks")
+        if(EXISTS "${_candidate}/CMakeLists.txt")
+            set(_NEURIPLO_TASKS_SIBLING "${_candidate}")
+            break()
+        endif()
+    endforeach()
+    if(NOT _NEURIPLO_TASKS_SIBLING STREQUAL "" AND NOT FETCHCONTENT_SOURCE_DIR_NEURIPLO-TASKS)
+        set(FETCHCONTENT_SOURCE_DIR_NEURIPLO-TASKS "${_NEURIPLO_TASKS_SIBLING}" CACHE PATH "" FORCE)
     endif()
-endforeach()
-if(NOT _NEURIPLO_TASKS_SIBLING STREQUAL "" AND NOT FETCHCONTENT_SOURCE_DIR_NEURIPLO-TASKS)
-    set(FETCHCONTENT_SOURCE_DIR_NEURIPLO-TASKS "${_NEURIPLO_TASKS_SIBLING}" CACHE PATH "" FORCE)
 endif()
 
 # Prefer a neuriplo sibling checkout during local cross-repo development.
-if(NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS)
+if(NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS AND NEURIPLO_INFER_USE_SIBLING_CHECKOUTS)
     set(_NEURIPLO_SIBLING "")
     foreach(_candidate IN ITEMS
         "${CMAKE_CURRENT_SOURCE_DIR}/../neuriplo")
@@ -178,7 +187,7 @@ if(NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS)
 endif()
 
 # Prefer a neuriplo-kserve-client sibling checkout during local cross-repo dev.
-if(NEURIPLO_INFER_ENABLE_KSERVE)
+if(NEURIPLO_INFER_ENABLE_KSERVE AND NEURIPLO_INFER_USE_SIBLING_CHECKOUTS)
     set(_KSERVE_CLIENT_SIBLING "")
     foreach(_candidate IN ITEMS
         "${CMAKE_CURRENT_SOURCE_DIR}/../neuriplo-kserve-client")
@@ -320,6 +329,39 @@ message(STATUS "CMake module path: ${CMAKE_MODULE_PATH}")
 
 # Add the app module subdirectory
 add_subdirectory(app)
+
+if(NEURIPLO_INFER_BUILD_PYTHON)
+    if(NOT NEURIPLO_INFER_ENABLE_LOCAL_BACKENDS)
+        message(FATAL_ERROR "Python Runner currently requires local backends")
+    endif()
+    find_package(pybind11 CONFIG REQUIRED)
+    set_target_properties(neuriplo-infer PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    pybind11_add_module(_native NO_EXTRAS MODULE python/bindings/module.cpp)
+    target_link_libraries(_native PRIVATE neuriplo-infer)
+    target_compile_options(_native PRIVATE ${PROJECT_WARNING_FLAGS})
+    set_target_properties(_native PROPERTIES
+        INSTALL_RPATH "$ORIGIN/.libs"
+        BUILD_WITH_INSTALL_RPATH ON)
+    install(TARGETS _native
+        LIBRARY DESTINATION neuriplo_infer
+        COMPONENT python)
+
+    # Keep the application and capture shared libraries next to the extension.
+    # auditwheel can then bundle their non-system transitive dependencies.
+    foreach(_runtime_target IN ITEMS neuriplo VideoCapture)
+        if(TARGET ${_runtime_target})
+            get_target_property(_runtime_type ${_runtime_target} TYPE)
+            if(_runtime_type STREQUAL "SHARED_LIBRARY" OR
+               _runtime_type STREQUAL "MODULE_LIBRARY")
+                set_target_properties(${_runtime_target} PROPERTIES
+                    INSTALL_RPATH "$ORIGIN")
+                install(TARGETS ${_runtime_target}
+                    LIBRARY DESTINATION neuriplo_infer/.libs
+                    COMPONENT python)
+            endif()
+        endif()
+    endforeach()
+endif()
 
 # Print final configuration summary
 message(STATUS "=== Build Configuration Summary ===")

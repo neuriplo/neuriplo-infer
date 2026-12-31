@@ -1,0 +1,59 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "neuriplo-infer"
+dynamic = ["version"]
+description = "Python runner for neuriplo inference pipelines"
+readme = "python/README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "neuriplo" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C++",
+  "Operating System :: POSIX :: Linux",
+]
+dependencies = []
+
+[project.scripts]
+neuriplo-infer-python = "neuriplo_infer.cli:main"
+
+[tool.scikit-build]
+wheel.packages = ["python/neuriplo_infer"]
+install.components = ["python"]
+cmake.build-type = "Release"
+cmake.args = [
+  "-DNEURIPLO_INFER_BUILD_PYTHON=ON",
+  "-DNEURIPLO_INFER_ENABLE_KSERVE=OFF",
+  "-DNEURIPLO_INFER_ENABLE_LOCAL_BACKENDS=ON",
+  "-DNEURIPLO_INFER_USE_SIBLING_CHECKOUTS=OFF",
+  "-DNEURIPLO_INFER_WITH_VIDEOWRITER=OFF",
+  "-DENABLE_APP_TESTS=OFF",
+]
+build.verbose = true
+sdist.include = [
+  "CMakeLists.txt",
+  "VERSION",
+  "LICENSE",
+  "README.md",
+  "versions.env",
+  "app/**",
+  "cmake/**",
+  "python/**",
+  "scripts/package_python_wheel.sh",
+]
+sdist.exclude = [
+  ".env",
+  ".env.*",
+  "build*/**",
+  "dist/**",
+  "logs/**",
+  "models/**",
+]
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.regex"
+input = "VERSION"
+regex = "(?P<value>^[0-9]+\\.[0-9]+\\.[0-9]+)"

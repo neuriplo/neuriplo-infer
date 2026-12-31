@@ -20,7 +20,11 @@ Never copy a version number out of them into prose:
 
 ## Language and build
 
-- C++20, CMake ≥ 3.24, single application target plus a test target.
+- C++20, CMake ≥ 3.24, a native application target plus optional API targets.
+- The first Python API is a Linux CPU wheel built in this repository. It uses
+  pybind11 and scikit-build-core as build dependencies and calls the existing
+  C++ inference pipeline. The wheel package adds no Python runtime dependency.
+  Python bindings are opt-in for CMake builds and do not alter default C++ builds.
 - Fresh builds default to CPU NERT through neuriplo; explicit backend overrides
   remain supported. OpenCV 4.6 remains the minimum for the `OPENCV_DNN` backend
   (source-built 5.x preferred); other backends build and run without OpenCV.
@@ -86,6 +90,7 @@ dependency would make one task convenient:
   dependency surface is the siblings, glog, and the backend SDKs — plus the
   approved SDL2 exception for the opt-in live preview (`NEURIPLO_INFER_WITH_DISPLAY`,
   default OFF), recorded in `specs/2026-08-31-opencv-free-app/requirements.md`.
+  pybind11 and scikit-build-core are approved as Python build dependencies only.
 - **No tensor-shape, dtype, or result-schema semantics in this repo.** Those are
   `neuriplo-tasks` contracts; wiring them through is allowed, redefining them is not.
 - **No backend package versions here.** ONNX Runtime, TensorRT, LibTorch,

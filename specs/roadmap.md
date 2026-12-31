@@ -153,6 +153,19 @@ Packet: [`2026-11-09-tensorflow-gpu-remote-tpu/`](2026-11-09-tensorflow-gpu-remo
 
 ---
 
+## Phase 9 — Python runner and Linux CPU wheel · done
+
+The first Python API is implemented in this branch and validated with a repaired
+Linux CPU wheel on Brev. It supports single-image classification and detection
+over the existing C++ pipeline.
+
+- Packet: [`2026-12-31-python-runner/`](2026-12-31-python-runner/requirements.md)
+- Done: a repaired `manylinux_2_35_x86_64` wheel installs into a clean
+  environment, imports and predicts after relocation, passes the Python API and
+  CLI tests, matches the C++ CLI on classification and detection fixtures, and
+  has a verified shared-library closure. Per-backend extras remain a later step
+  after independently selectable wheel backend combinations are proven.
+
 ## Candidates — not scheduled
 
 Real, observed, small enough not to need a packet until someone picks one up:

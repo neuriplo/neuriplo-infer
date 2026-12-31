@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Python runner and Linux CPU wheel: adds the opt-in `neuriplo_infer` package
+  (pybind11 and scikit-build-core) exposing `Runner` and `available_backends()`
+  for single-image classification and detection through the existing C++
+  pipeline, plus a `neuriplo-infer-python` CLI and an auditwheel repair script.
+  The first wheel targets Linux CPU with NERT and does not provide per-backend
+  pip extras.
+
 ## [0.14.0] - 2026-12-27
 
 ### Added
