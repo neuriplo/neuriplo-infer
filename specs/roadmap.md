@@ -166,6 +166,18 @@ over the existing C++ pipeline.
   has a verified shared-library closure. Per-backend extras remain a later step
   after independently selectable wheel backend combinations are proven.
 
+## Phase 10 — Backend performance matrix · in progress
+
+Add a per-backend, per-hardware/GPU record of compilation time at build time
+and inference time at runtime, complementing the coverage matrix in
+`docs/BackendCoverage.md`.
+
+- Packet: [`2027-01-01-backend-performance-matrix/`](2027-01-01-backend-performance-matrix/requirements.md)
+- Done when the measurement script and unit tests pass, GPU evidence is
+  collected from a Brev GPU instance, `docs/BackendPerformance.md` is rendered
+  from evidence JSON, and the matrix is linked from `docs/BackendCoverage.md`
+  and the README.
+
 ## Candidates — not scheduled
 
 Real, observed, small enough not to need a packet until someone picks one up:
